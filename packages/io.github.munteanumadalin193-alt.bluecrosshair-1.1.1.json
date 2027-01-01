@@ -1,0 +1,99 @@
+{
+ "id": "io.github.munteanumadalin193-alt.bluecrosshair",
+ "name": "Crosshair Tweak",
+ "version": "1.1.1",
+ "author": "munteanumadalin193-alt",
+ "description": "Fixed touch-through marker. Choose Image and paste a PNG code from the included importer. Visible across apps until switched off.",
+ "section": "Utilities",
+ "prefs": [
+  {
+   "key": "shape",
+   "title": "Style",
+   "kind": "choice",
+   "options": [
+    "Cross + dot",
+    "Cross",
+    "Dot",
+    "Image"
+   ],
+   "default": "Cross + dot"
+  },
+  {
+   "key": "png",
+   "title": "Image code",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "side",
+   "title": "Image size (pt)",
+   "kind": "slider",
+   "min": 8,
+   "max": 96,
+   "step": 2,
+   "default": 32
+  },
+  {
+   "kind": "note",
+   "title": "Use Import.html to copy a small transparent PNG code. Invalid images fall back to the cross and dot."
+  },
+  {
+   "key": "color",
+   "title": "Colour (hex)",
+   "kind": "text",
+   "default": "00BFFF"
+  },
+  {
+   "key": "length",
+   "title": "Arm length",
+   "kind": "slider",
+   "min": 2,
+   "max": 24,
+   "step": 1,
+   "default": 7
+  },
+  {
+   "key": "gap",
+   "title": "Centre gap radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 16,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "key": "weight",
+   "title": "Thickness",
+   "kind": "slider",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 2
+  },
+  {
+   "key": "dot",
+   "title": "Dot diameter",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 3
+  },
+  {
+   "key": "outline",
+   "title": "Dark outline",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "alpha",
+   "title": "Opacity (%)",
+   "kind": "slider",
+   "min": 15,
+   "max": 100,
+   "step": 5,
+   "default": 95
+  }
+ ],
+ "script": "(function () {\n  'use strict';\n  const C = cls('UIColor'), V = cls('UIView');\n  let win, marker, enabled = false, parts = [], retry = false;\n  function read(k, fallback, min, max) {\n    const x = pref(k);\n    return x == null || !isFinite(+x) ? fallback : Math.max(min,Math.min(max,+x));\n  }\n  function view(parent) {\n    const v = V.new();\n    v.setUserInteractionEnabled_(false);\n    v.setBackgroundColor_(C.clearColor());\n    parent.addSubview_(v);\n    return v;\n  }\n  let photo = null, cached = '', loaded = false;\n  function imageMode(mode) {\n    if (mode !== 'Image') {\n      if (photo) photo.setHidden_(true);\n      return false;\n    }\n    const data = String(pref('png') || '').replace(/\\s+/g,'').replace(/^data:image\\/png;base64,/i,'');\n    if (!photo) {\n      photo=cls('UIImageView').new();\n      photo.setContentMode_(1);\n      photo.setUserInteractionEnabled_(false);\n      photo.setBackgroundColor_(C.clearColor());\n      marker.addSubview_(photo);\n    }\n    if (cached !== data) {\n      cached=data;\n      loaded=false;\n      photo.setImage_(null);\n      // Only accept small, canonical PNGs. Inspect IHDR dimensions before decoding.\n      const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';\n      function byte(i) {\n        const j=Math.floor(i*8/6);\n        return ((alphabet.indexOf(data[j])<<6 | alphabet.indexOf(data[j+1])) >> (4-(i%3)*2)) & 255;\n      }\n      function u32(i) {return ((byte(i)*256+byte(i+1))*256+byte(i+2))*256+byte(i+3);}\n      try {\n        if (data.length>=60 && data.length<=65536 && data.length%4===0 &&\n            /^iVBORw0KGgoAAAANSUhEUg[A-Za-z0-9+/]*={0,2}$/.test(data) &&\n            u32(16)>0 && u32(16)<=256 && u32(20)>0 && u32(20)<=256) {\n          const bytes=cls('NSData').alloc().initWithBase64EncodedString_options_(data,0);\n          const image=bytes && cls('UIImage').imageWithData_(bytes);\n          if (image) {photo.setImage_(image);loaded=true;}\n        }\n      } catch (e) { log('Blue Crosshair image decoding unavailable'); }\n      if (!loaded) log('Blue Crosshair: paste a new PNG code from Import.html');\n    }\n    const size=read('side',32,8,96);\n    photo.setFrame_([48-size/2,48-size/2,size,size]);\n    photo.setHidden_(!loaded);\n    return loaded;\n  }\n  function draw() {\n    if (!enabled || !marker) return;\n    let hex = String(pref('color') || '').trim().replace(/^#/,'');\n    if (!/^[a-f0-9]{6}$/i.test(hex)) hex = '00BFFF';\n    const rgb = parseInt(hex,16);\n    const tint = C.colorWithRed_green_blue_alpha_((rgb>>16)/255,((rgb>>8)&255)/255,(rgb&255)/255,1);\n    const edge = C.colorWithWhite_alpha_(0,0.85);\n    const l = read('length',7,2,24), t = read('weight',2,1,6);\n    const g = read('gap',4,0,16), d = read('dot',3,1,12);\n    const mode = pref('shape') || 'Cross + dot';\n    const custom=imageMode(mode);\n    const outline = read('outline',1,0,1);\n    marker.setAlpha_(read('alpha',95,15,100)/100);\n    const boxes = [[-g-l,-t/2,l,t],[g,-t/2,l,t],[-t/2,-g-l,t,l],[-t/2,g,t,l],[-d/2,-d/2,d,d]];\n    // Draw all five outlines behind all five foreground shapes.\n    parts.forEach((p,i) => {\n      const j=i%5, pad=i<5?1:0, b=boxes[j];\n      p.setHidden_(!!(custom || (pad && !outline) || (j===4 ? mode==='Cross' : mode==='Dot')));\n      p.setFrame_([48+b[0]-pad,48+b[1]-pad,b[2]+2*pad,b[3]+2*pad]);\n      p.setBackgroundColor_(pad?edge:tint);\n      p.layer().setCornerRadius_(j===4?d/2+pad:0);\n    });\n  }\n  function mount() {\n    if (!enabled || marker) return;\n    if (!win) {\n      const app=cls('UIApplication').sharedApplication();\n      const key=app.keyWindow();\n      const scene=(key && key.windowScene()) || app.connectedScenes().allObjects().find(\n        s=>s.isKindOfClass_(cls('UIWindowScene')) && s.activationState()===0);\n      if (!scene) {\n        if (!retry) {\n          retry=true;\n          after(1,()=>{retry=false;mount();});\n        }\n        return;\n      }\n      win=cls('UIWindow').alloc().initWithWindowScene_(scene);\n      if (!win) {log('Blue Crosshair window unavailable');return;}\n      win.setUserInteractionEnabled_(false);\n      win.setBackgroundColor_(C.clearColor());\n      win.setWindowLevel_(2001);\n      whenGone(win,'setHidden:',1);\n    }\n    const controller=cls('UIViewController').new();\n    win.setRootViewController_(controller);\n    const root=controller.view();\n    root.setUserInteractionEnabled_(false);\n    root.setBackgroundColor_(C.clearColor());\n    const b=win.bounds();\n    root.setFrame_([0,0,b[2],b[3]]);\n    marker=view(root);\n    marker.setFrame_([b[2]/2-48,b[3]/2-48,96,96]);\n    // Flexible left, right, top and bottom margins keep the centre on rotation.\n    marker.setAutoresizingMask_(1|4|8|32);\n    for (let i=0;i<10;i++) parts.push(view(marker));\n    draw();\n    win.setHidden_(false);\n  }\n  function toggle(on) {\n    enabled=!!on;\n    if (enabled) {mount();return;}\n    retry=false;\n    if (win) win.setHidden_(true);\n    if (marker) marker.removeFromSuperview();\n    if (photo) photo.setImage_(null);\n    photo=null;\n    cached='';\n    loaded=false;\n    parts=[];\n    marker=null;\n    if (win) win.setRootViewController_(null);\n  }\n  onSwitch(toggle);\n  onPrefs(draw);\n  toggle(true);\n})();\n"
+}
