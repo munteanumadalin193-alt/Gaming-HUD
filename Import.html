@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Blue Crosshair · Image import</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121d;color:#edf7ff;font:16px/1.45 system-ui}main{max-width:460px;margin:auto;padding:32px 20px}small{color:#65d8ff;font-weight:700;letter-spacing:2px}h1{margin:7px 0;font-size:30px}p{color:#b5c7d9;margin:8px 0 16px}.stage{border:1px solid #354a60;height:210px;border-radius:20px;display:grid;place-items:center;background:repeating-conic-gradient(#23384a 0 25%,#1b2e40 0 50%) 0/24px 24px}canvas{width:96px;height:96px}label,button{position:relative;display:block;text-align:center;width:100%;background:#16324a;color:white;border:0;font:600 16px system-ui;border-radius:13px;padding:15px;margin:14px 0;cursor:pointer}input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}label:focus-within{outline:2px solid cyan}button{background:#42cbff;color:#041723}button:disabled{opacity:.5}textarea{width:100%;background:#132336;color:white;border-radius:8px;font-size:16px}b{color:white}#msg{font-size:14px}
+</style>
+<main><small>BLUE CROSSHAIR / 1.1</small><h1>Import your image</h1>
+<p>Choose a transparent PNG for clean edges. Photos keep their background. Processing stays on this device.</p>
+<div class="stage"><canvas width="96" height="96" aria-label="Crosshair preview"></canvas></div>
+<label>Choose image<input type="file" accept="image/png,image/jpeg,image/webp,image/heic" aria-label="Choose image"></label>
+<p id="msg" role="status">The preview shows a sample. Choose your own image to start.</p>
+<button disabled>Copy image code</button>
+<textarea readonly hidden aria-label="Image code"></textarea>
+<p>In JinSB, open <b>Blue Crosshair</b>. Paste into <b>Image code</b>, choose <b>Style → Image</b> and adjust <b>Image size</b>.</p>
+<p>Keep the code private. Anyone with the code can recover the small picture.</p></main>
+<script>
+const $=s=>document.querySelector(s), canvas=$('canvas'), ctx=canvas.getContext('2d'),button=$('button'),box=$('textarea'),statusLine=$('#msg');
+ctx.fillStyle='#00bfff';for(const [x,y,w,h] of [[15,45,21,6],[60,45,21,6],[45,15,6,21],[45,60,6,21],[44,44,8,8]])ctx.fillRect(x,y,w,h);
+let seq=0;
+$('input').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ const now=++seq;button.disabled=true;box.hidden=true;box.value='';ctx.clearRect(0,0,96,96);
+ statusLine.textContent='Preparing preview…';
+ const img=new Image(),url=URL.createObjectURL(f);
+ try{
+ if(f.size>24000000||!/^(image\/(png|jpeg|webp|heic|heif))$/i.test(f.type))throw Error();
+ img.src=url;await img.decode();if(seq!==now)return;
+ const factor=96/Math.max(img.naturalWidth,img.naturalHeight),w=img.naturalWidth*factor,h=img.naturalHeight*factor;
+ ctx.imageSmoothingQuality='high';ctx.drawImage(img,(96-w)/2,(96-h)/2,w,h);
+ if(!ctx.getImageData(0,0,96,96).data.some((x,i)=>i%4===3&&x))throw Error();
+ box.value=canvas.toDataURL('image/png').split(',')[1];
+ if(box.value.length>65536)throw Error();
+ statusLine.textContent='Ready · 96 × 96 PNG · Transparency preserved';button.disabled=false;
+ }catch{if(seq===now)statusLine.textContent='Try a visible PNG or JPEG under 24 MB.'}
+ finally{URL.revokeObjectURL(url)}
+};
+button.onclick=async()=>{
+ try{await navigator.clipboard.writeText(box.value);statusLine.textContent='Copied. Paste into Image code in JinSB.'}
+ catch{box.hidden=false;box.focus();box.select();box.setSelectionRange(0,box.value.length);statusLine.textContent='Press and hold the selected text, then choose Copy.'}
+};
+</script></html>
