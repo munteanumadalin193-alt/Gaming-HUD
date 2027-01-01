@@ -1,0 +1,16 @@
+{
+ "name": "Gaming HUD",
+ "description": "A compact blue SpringBoard display meter, battery and clock.",
+ "packages": [
+  {
+   "id": "io.github.munteanumadalin193-alt.gaminghud",
+   "name": "Gaming HUD",
+   "version": "1.0.0",
+   "author": "Gaming HUD Project",
+   "description": "Touch-through pill with SpringBoard display-link FPS, charging status and local time. UI FPS measures display callbacks, not game frames. Visible while enabled.",
+   "section": "Utilities",
+   "file": "packages/io.github.munteanumadalin193-alt.gaminghud-1.0.0.json",
+   "sha256": "e833425dde350ed4f6c4e6651b6c0c3a451eb430d1815bc103e72c1f41f8cd23"
+  }
+ ]
+}
