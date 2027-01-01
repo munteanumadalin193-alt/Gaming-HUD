@@ -1,98 +1,451 @@
 {
-  "id": "io.github.munteanumadalin193-alt.bluecrosshair",
-  "name": "Crosshair Tweak",
-  "version": "1.1.1",
-  "author": "munteanumadalin193-alt",
-  "section": "Utilities",
-  "description": "Fixed touch-through marker. Choose Image and paste a PNG code from the included importer. Visible across apps until switched off.",
-  "prefs": [
-    {
-      "key": "shape",
-      "title": "Style",
-      "kind": "choice",
-      "options": [
-        "Cross + dot",
-        "Cross",
-        "Dot",
-        "Image"
-      ],
-      "default": "Cross + dot"
-    },
-    {
-      "key": "png",
-      "title": "Image code",
-      "kind": "text",
-      "default": ""
-    },
-    {
-      "key": "side",
-      "title": "Image size (pt)",
-      "kind": "slider",
-      "min": 8,
-      "max": 96,
-      "step": 2,
-      "default": 32
-    },
-    {
-      "kind": "note",
-      "title": "Use Import.html to copy a small transparent PNG code. Invalid images fall back to the cross and dot."
-    },
-    {
-      "key": "color",
-      "title": "Colour (hex)",
-      "kind": "text",
-      "default": "00BFFF"
-    },
-    {
-      "key": "length",
-      "title": "Arm length",
-      "kind": "slider",
-      "min": 2,
-      "max": 24,
-      "step": 1,
-      "default": 7
-    },
-    {
-      "key": "gap",
-      "title": "Centre gap radius",
-      "kind": "slider",
-      "min": 0,
-      "max": 16,
-      "step": 1,
-      "default": 4
-    },
-    {
-      "key": "weight",
-      "title": "Thickness",
-      "kind": "slider",
-      "min": 1,
-      "max": 6,
-      "step": 1,
-      "default": 2
-    },
-    {
-      "key": "dot",
-      "title": "Dot diameter",
-      "kind": "slider",
-      "min": 1,
-      "max": 12,
-      "step": 1,
-      "default": 3
-    },
-    {
-      "key": "outline",
-      "title": "Dark outline",
-      "kind": "switch",
-      "default": true
-    },
-    {
-      "key": "alpha",
-      "title": "Opacity (%)",
-      "kind": "slider",
-      "min": 15,
-      "max": 100,
-      "step": 5,
-      "default": 95
-    }
-  ]
+ "id": "io.github.munteanumadalin193-alt.bluecrosshair",
+ "name": "Crosshair Tweak",
+ "version": "2.0.0",
+ "author": "munteanumadalin193-alt",
+ "section": "Utilities",
+ "description": "Three saved crosshairs with custom PNGs, RGB cycling, glow, X/Y offsets and motion. Use Import.html for background removal.",
+ "prefs": [
+  {
+   "key": "slot",
+   "title": "Active preset",
+   "kind": "choice",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "default": "A"
+  },
+  {
+   "kind": "note",
+   "title": "Choose a preset and edit its matching section. A keeps your previous settings. Use Import.html to remove a background before pasting. RGB colours the glow on images."
+  },
+  {
+   "kind": "note",
+   "title": "PRESET A"
+  },
+  {
+   "key": "shape",
+   "title": "A · Style",
+   "kind": "choice",
+   "options": [
+    "Cross + dot",
+    "Cross",
+    "Dot",
+    "Image"
+   ],
+   "default": "Cross + dot"
+  },
+  {
+   "key": "png",
+   "title": "A · Image code",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "side",
+   "title": "A · Image size (pt)",
+   "kind": "slider",
+   "min": 8,
+   "max": 96,
+   "step": 2,
+   "default": 32
+  },
+  {
+   "key": "color",
+   "title": "A · Colour (hex)",
+   "kind": "text",
+   "default": "00BFFF"
+  },
+  {
+   "key": "length",
+   "title": "A · Arm length",
+   "kind": "slider",
+   "min": 2,
+   "max": 24,
+   "step": 1,
+   "default": 7
+  },
+  {
+   "key": "gap",
+   "title": "A · Centre gap radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 16,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "key": "weight",
+   "title": "A · Thickness",
+   "kind": "slider",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 2
+  },
+  {
+   "key": "dot",
+   "title": "A · Dot diameter",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 3
+  },
+  {
+   "key": "outline",
+   "title": "A · Dark outline",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "alpha",
+   "title": "A · Opacity (%)",
+   "kind": "slider",
+   "min": 15,
+   "max": 100,
+   "step": 5,
+   "default": 95
+  },
+  {
+   "key": "rgb",
+   "title": "A · RGB cycle",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "glow",
+   "title": "A · Glow radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 14,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "x",
+   "title": "A · X offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "y",
+   "title": "A · Y offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "motion",
+   "title": "A · Animation",
+   "kind": "choice",
+   "options": [
+    "Still",
+    "Pulse",
+    "Spin",
+    "Breathe"
+   ],
+   "default": "Still"
+  },
+  {
+   "key": "period",
+   "title": "A · Cycle seconds",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "kind": "note",
+   "title": "PRESET B"
+  },
+  {
+   "key": "b_shape",
+   "title": "B · Style",
+   "kind": "choice",
+   "options": [
+    "Cross + dot",
+    "Cross",
+    "Dot",
+    "Image"
+   ],
+   "default": "Dot"
+  },
+  {
+   "key": "b_png",
+   "title": "B · Image code",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "b_side",
+   "title": "B · Image size (pt)",
+   "kind": "slider",
+   "min": 8,
+   "max": 96,
+   "step": 2,
+   "default": 32
+  },
+  {
+   "key": "b_color",
+   "title": "B · Colour (hex)",
+   "kind": "text",
+   "default": "56FFC7"
+  },
+  {
+   "key": "b_length",
+   "title": "B · Arm length",
+   "kind": "slider",
+   "min": 2,
+   "max": 24,
+   "step": 1,
+   "default": 7
+  },
+  {
+   "key": "b_gap",
+   "title": "B · Centre gap radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 16,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "key": "b_weight",
+   "title": "B · Thickness",
+   "kind": "slider",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 2
+  },
+  {
+   "key": "b_dot",
+   "title": "B · Dot diameter",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 5
+  },
+  {
+   "key": "b_outline",
+   "title": "B · Dark outline",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "b_alpha",
+   "title": "B · Opacity (%)",
+   "kind": "slider",
+   "min": 15,
+   "max": 100,
+   "step": 5,
+   "default": 95
+  },
+  {
+   "key": "b_rgb",
+   "title": "B · RGB cycle",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "b_glow",
+   "title": "B · Glow radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 14,
+   "step": 1,
+   "default": 5
+  },
+  {
+   "key": "b_x",
+   "title": "B · X offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "b_y",
+   "title": "B · Y offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "b_motion",
+   "title": "B · Animation",
+   "kind": "choice",
+   "options": [
+    "Still",
+    "Pulse",
+    "Spin",
+    "Breathe"
+   ],
+   "default": "Still"
+  },
+  {
+   "key": "b_period",
+   "title": "B · Cycle seconds",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "kind": "note",
+   "title": "PRESET C"
+  },
+  {
+   "key": "c_shape",
+   "title": "C · Style",
+   "kind": "choice",
+   "options": [
+    "Cross + dot",
+    "Cross",
+    "Dot",
+    "Image"
+   ],
+   "default": "Cross"
+  },
+  {
+   "key": "c_png",
+   "title": "C · Image code",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "c_side",
+   "title": "C · Image size (pt)",
+   "kind": "slider",
+   "min": 8,
+   "max": 96,
+   "step": 2,
+   "default": 32
+  },
+  {
+   "key": "c_color",
+   "title": "C · Colour (hex)",
+   "kind": "text",
+   "default": "00BFFF"
+  },
+  {
+   "key": "c_length",
+   "title": "C · Arm length",
+   "kind": "slider",
+   "min": 2,
+   "max": 24,
+   "step": 1,
+   "default": 7
+  },
+  {
+   "key": "c_gap",
+   "title": "C · Centre gap radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 16,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "key": "c_weight",
+   "title": "C · Thickness",
+   "kind": "slider",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 2
+  },
+  {
+   "key": "c_dot",
+   "title": "C · Dot diameter",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 3
+  },
+  {
+   "key": "c_outline",
+   "title": "C · Dark outline",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "c_alpha",
+   "title": "C · Opacity (%)",
+   "kind": "slider",
+   "min": 15,
+   "max": 100,
+   "step": 5,
+   "default": 95
+  },
+  {
+   "key": "c_rgb",
+   "title": "C · RGB cycle",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "c_glow",
+   "title": "C · Glow radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 14,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "key": "c_x",
+   "title": "C · X offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "c_y",
+   "title": "C · Y offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "c_motion",
+   "title": "C · Animation",
+   "kind": "choice",
+   "options": [
+    "Still",
+    "Pulse",
+    "Spin",
+    "Breathe"
+   ],
+   "default": "Pulse"
+  },
+  {
+   "key": "c_period",
+   "title": "C · Cycle seconds",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 4
+  }
+ ]
 }

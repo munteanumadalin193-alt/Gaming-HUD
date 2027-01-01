@@ -2,8 +2,10 @@
   'use strict';
   const C = cls('UIColor'), V = cls('UIView');
   let win, marker, enabled = false, parts = [], retry = false;
+  let prefix='', generation=0, offsetX=0, offsetY=0;
+  function get(k) {return pref(prefix+k);}
   function read(k, fallback, min, max) {
-    const x = pref(k);
+    const x = get(k);
     return x == null || !isFinite(+x) ? fallback : Math.max(min,Math.min(max,+x));
   }
   function view(parent) {
@@ -19,7 +21,7 @@
       if (photo) photo.setHidden_(true);
       return false;
     }
-    const data = String(pref('png') || '').replace(/\s+/g,'').replace(/^data:image\/png;base64,/i,'');
+    const data = String(get('png') || '').replace(/\s+/g,'').replace(/^data:image\/png;base64,/i,'');
     if (!photo) {
       photo=cls('UIImageView').new();
       photo.setContentMode_(1);
@@ -46,24 +48,82 @@
           const image=bytes && cls('UIImage').imageWithData_(bytes);
           if (image) {photo.setImage_(image);loaded=true;}
         }
-      } catch (e) { log('Blue Crosshair image decoding unavailable'); }
-      if (!loaded) log('Blue Crosshair: paste a new PNG code from Import.html');
+      } catch (e) { log('Crosshair Tweak image decoding unavailable'); }
+      if (!loaded) log('Crosshair Tweak: paste a new PNG code from Import.html');
     }
     const size=read('side',32,8,96);
     photo.setFrame_([48-size/2,48-size/2,size,size]);
     photo.setHidden_(!loaded);
     return loaded;
   }
+  function position() {
+    const b=win.bounds();
+    if (!b || b[2]<96 || b[3]<96) return;
+    const x=Math.min(b[2]-48,Math.max(48,b[2]/2+offsetX));
+    const y=Math.min(b[3]-48,Math.max(48,b[3]/2+offsetY));
+    marker.setCenter_([x,y]);
+  }
+  const animKey='crosshair.motion';
+  function effects(custom,tint) {
+    const epoch=++generation;
+    const layer=marker.layer();
+    layer.removeAnimationForKey_(animKey);
+    const rgb=!!read('rgb',0,0,1);
+    const glow=read('glow',0,0,14) || (custom && rgb ? 5 : 0);
+    const period=read('period',4,1,12);
+    const motion=get('motion');
+    layer.setShadowOpacity_(0);
+    layer.setShadowOffset_([0,0]);
+    layer.setShadowRadius_(glow);
+    if (glow) {
+      layer.setShadowColor_(tint.CGColor());
+      layer.setShadowOpacity_(0.92);
+    }
+    if (['Pulse','Spin','Breathe'].includes(motion)) {
+      const spin=motion==='Spin', fade=motion==='Breathe';
+      const key=spin?'transform.rotation.z':fade?'opacity':'transform.scale';
+      const anim=cls('CABasicAnimation').animationWithKeyPath_(key);
+      if (anim) {
+        const alpha=read('alpha',95,15,100)/100;
+        anim.setFromValue_(spin?0:fade?alpha:1);
+        anim.setToValue_(spin?Math.PI*2:fade?alpha*0.38:1.23);
+        anim.setDuration_(spin?period:period/2);
+        anim.setAutoreverses_(!spin);
+        anim.setRepeatCount_(1e9);
+        layer.addAnimation_forKey_(anim,animKey);
+      }
+    }
+    // Single chain per active configuration. Old callbacks return without rescheduling.
+    const start=Date.now();
+    let check=0;
+    function tick() {
+      if (!enabled || generation!==epoch || !marker) return;
+      const now=Date.now();
+      if (now>=check) {position(); check=now+750;}
+      if (rgb) {
+        const hue=(((now-start)/1000/period)%1+1)%1;
+        const c=C.colorWithHue_saturation_brightness_alpha_(hue,0.88,1,1);
+        if (!custom) for(let i=5;i<10;i++) parts[i].setBackgroundColor_(c);
+        if (glow) layer.setShadowColor_(c.CGColor());
+      }
+      if (rgb || offsetX || offsetY) after(rgb?0.10:0.8,tick);
+    }
+    tick();
+  }
   function draw() {
     if (!enabled || !marker) return;
-    let hex = String(pref('color') || '').trim().replace(/^#/,'');
+    const slot=pref('slot');
+    prefix=slot==='B'?'b_':slot==='C'?'c_':'';
+    offsetX=read('x',0,-160,160);
+    offsetY=read('y',0,-160,160);
+    let hex = String(get('color') || '').trim().replace(/^#/,'');
     if (!/^[a-f0-9]{6}$/i.test(hex)) hex = '00BFFF';
     const rgb = parseInt(hex,16);
     const tint = C.colorWithRed_green_blue_alpha_((rgb>>16)/255,((rgb>>8)&255)/255,(rgb&255)/255,1);
     const edge = C.colorWithWhite_alpha_(0,0.85);
     const l = read('length',7,2,24), t = read('weight',2,1,6);
     const g = read('gap',4,0,16), d = read('dot',3,1,12);
-    const mode = pref('shape') || 'Cross + dot';
+    const mode = get('shape') || 'Cross + dot';
     const custom=imageMode(mode);
     const outline = read('outline',1,0,1);
     marker.setAlpha_(read('alpha',95,15,100)/100);
@@ -76,6 +136,7 @@
       p.setBackgroundColor_(pad?edge:tint);
       p.layer().setCornerRadius_(j===4?d/2+pad:0);
     });
+    effects(custom,tint);
   }
   function mount() {
     if (!enabled || marker) return;
@@ -92,7 +153,7 @@
         return;
       }
       win=cls('UIWindow').alloc().initWithWindowScene_(scene);
-      if (!win) {log('Blue Crosshair window unavailable');return;}
+      if (!win) {log('Crosshair Tweak window unavailable');return;}
       win.setUserInteractionEnabled_(false);
       win.setBackgroundColor_(C.clearColor());
       win.setWindowLevel_(2001);
@@ -118,7 +179,8 @@
     if (enabled) {mount();return;}
     retry=false;
     if (win) win.setHidden_(true);
-    if (marker) marker.removeFromSuperview();
+    generation++;
+    if (marker) {marker.layer().removeAnimationForKey_(animKey);marker.removeFromSuperview();}
     if (photo) photo.setImage_(null);
     photo=null;
     cached='';

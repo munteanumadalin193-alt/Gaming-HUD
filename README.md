@@ -1,27 +1,34 @@
 # Crosshair Tweak
 
-In JinSB, refresh your existing source. For a new installation, open **Sources → +** and paste this address.
+![Blue crosshair icon](icon.png)
+
+Refresh your source in JinSB and update to **2.0.0**. For a new installation, add this URL in Sources.
 
 ```text
 https://raw.githubusercontent.com/munteanumadalin193-alt/Gaming-HUD/main/repo.json
 ```
 
-## Crosshair Tweak 1.1.1
+### Presets
 
-Choose Cross + dot, Cross, Dot or Image. Adjust size and opacity in the tweak settings. The marker is fixed to the centre of the screen and stays visible across apps while enabled. Turn it off after playing. Use only where the game permits overlays.
+Choose **Active preset** and edit the settings with the matching letter. Changes are saved in JinSB. A uses the original preference keys, including your image code. B starts as a mint dot. C starts as a pulsing RGB cross. All three are customisable.
 
-### Use your own image
+- **Style** selects a cross, dot, both or an image. The overlay stays visible across apps while enabled and passes touches through. Use only where allowed.
+- **X / Y** move the marker in screen points. Positive values move right and down. Set both to zero to centre it.
+- **RGB cycle** changes the colour of the marker or the glow around an image. The picture keeps its colours. Use Glow radius for a steady halo with RGB off, or set it to zero with RGB off for no glow.
+- **Animation** offers Still, Pulse, Spin and Breathe. Cycle seconds sets the speed of motion and RGB. For a static crosshair, select Still and turn off RGB.
 
-1. Download [Import.html](./Import.html) and open it in a JavaScript-capable browser. The GitHub code viewer only displays the source.
-2. Pick an image and tap **Copy image code**. A transparent PNG keeps the background clear. The importer fits the picture into a 96 × 96 PNG on your device.
-3. Open **Crosshair Tweak** settings, paste into **Image code**, select **Style → Image**, and adjust **Image size**.
+### Image import and background removal
 
-If Files only shows a preview on iPhone, you can use Apple Shortcuts instead. Start with a square image. Add Select Photos, Resize Image (96 pixels wide), Convert Image (PNG), Base64 Encode and Copy to Clipboard. Run it and paste the result into Image code. Keep the image code private. It contains the picture itself.
+Download [Import.html](./Import.html) and open it in a JavaScript-capable browser. The GitHub source viewer and some iPhone file previews only show a static page. The importer runs locally.
 
-Invalid or oversized images fall back to Cross + dot. The tweak accepts PNGs up to 256 pixels on each side and 65,536 Base64 characters.
+1. Choose your picture. For a transparent PNG, keep the original.
+2. For a solid background, choose **Remove white**, **Remove black** or **Remove corner colour**. Adjust tolerance. Only connected edge colours are removed. Complex backgrounds may need a transparent PNG.
+3. Check the preview, then copy the code. In your active preset, paste into Image code and select Image. Change Image size and Opacity to taste.
 
-## Build
+This does not change previously saved pictures automatically. Reimport the original to update them. Keep codes private. The code contains a 96 × 96 copy of the picture. As a fallback for an already transparent image, use Apple Shortcuts to select a square photo, resize to 96 pixels wide, convert to PNG, Base64 encode and copy to clipboard.
 
-From the JinSB project root, run `python3 tools/make_source.py Crosshair -o public` with the [Crosshair](./Crosshair) folder in place. The [source index](./repo.json) lists the package and its SHA-256 digest.
+### Build
 
-The crosshair has been checked with a simulated bridge. Physical device testing is still needed.
+From the JinSB project root with the Crosshair folder present, run `python3 tools/make_source.py Crosshair -o public`. Publish the contents of public with Import.html. The source and package share the same icon.
+
+Tested with a simulated bridge and canvas. Device testing is still needed.

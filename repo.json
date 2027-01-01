@@ -1,16 +1,18 @@
 {
  "name": "Crosshair Tweak",
- "description": "A configurable touch-through centre marker for iPhone.",
+ "description": "Three saved crosshairs with custom PNGs, RGB cycling, glow, X/Y offsets and motion. Use Import.html for background removal.",
  "packages": [
   {
    "id": "io.github.munteanumadalin193-alt.bluecrosshair",
    "name": "Crosshair Tweak",
-   "version": "1.1.1",
+   "version": "2.0.0",
    "author": "munteanumadalin193-alt",
-   "description": "Fixed touch-through marker. Choose Image and paste a PNG code from the included importer. Visible across apps until switched off.",
+   "description": "Three saved crosshairs with custom PNGs, RGB cycling, glow, X/Y offsets and motion. Use Import.html for background removal.",
    "section": "Utilities",
-   "file": "packages/io.github.munteanumadalin193-alt.bluecrosshair-1.1.1.json",
-   "sha256": "831729baf524ff13565af05cd3851f27d22c2d04aa9651df49ef509d8de23f8b"
+   "file": "packages/io.github.munteanumadalin193-alt.bluecrosshair-2.0.0.json",
+   "sha256": "7c9dcb711049884df3578b7372da1d240d2645bc57ff397e3948e9e6d4fd03f5",
+   "icon": "icons/io.github.munteanumadalin193-alt.bluecrosshair.png"
   }
- ]
+ ],
+ "icon": "icon.png"
 }

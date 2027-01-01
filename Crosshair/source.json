@@ -1,4 +1,5 @@
 {
   "name": "Crosshair Tweak",
-  "description": "A configurable touch-through centre marker for iPhone."
+  "description": "Three saved crosshairs with custom PNGs, RGB cycling, glow, X/Y offsets and motion. Use Import.html for background removal.",
+  "icon": "icon.png"
 }

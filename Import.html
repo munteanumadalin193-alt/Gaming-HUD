@@ -2,24 +2,73 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Crosshair Tweak · Image import</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09121d;color:#edf7ff;font:16px/1.45 system-ui}main{max-width:460px;margin:auto;padding:32px 20px}small{color:#65d8ff;font-weight:700;letter-spacing:2px}h1{margin:7px 0;font-size:30px}p{color:#b5c7d9;margin:8px 0 16px}.stage{border:1px solid #354a60;height:210px;border-radius:20px;display:grid;place-items:center;background:repeating-conic-gradient(#23384a 0 25%,#1b2e40 0 50%) 0/24px 24px}canvas{width:96px;height:96px}label,button{position:relative;display:block;text-align:center;width:100%;background:#16324a;color:white;border:0;font:600 16px system-ui;border-radius:13px;padding:15px;margin:14px 0;cursor:pointer}input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}label:focus-within{outline:2px solid cyan}button{background:#42cbff;color:#041723}button:disabled{opacity:.5}textarea{width:100%;background:#132336;color:white;border-radius:8px;font-size:16px}b{color:white}#msg{font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:#09121d;color:#edf7ff;font:16px/1.45 system-ui}main{max-width:460px;margin:auto;padding:32px 20px}small{color:#65d8ff;font-weight:700;letter-spacing:2px}h1{margin:7px 0;font-size:30px}p{color:#b5c7d9;margin:8px 0 16px}.stage{border:1px solid #354a60;height:210px;border-radius:20px;display:grid;place-items:center;background:repeating-conic-gradient(#23384a 0 25%,#1b2e40 0 50%) 0/24px 24px}canvas{width:96px;height:96px}label,button{position:relative;display:block;text-align:center;width:100%;background:#16324a;color:white;border:0;font:600 16px system-ui;border-radius:13px;padding:15px;margin:14px 0;cursor:pointer}input[type=file]{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}label:focus-within{outline:2px solid cyan}button{background:#42cbff;color:#041723}button:disabled{opacity:.5}textarea{width:100%;background:#132336;color:white;border-radius:8px;font-size:16px}b{color:white}#msg{font-size:14px}
+fieldset{border:1px solid #354a60;border-radius:16px;padding:14px}fieldset label{background:transparent;text-align:left;padding:0;margin:0;font:inherit}select,input[type=range]{width:100%;accent-color:#42cbff}select{font:inherit;padding:8px;color:white;background:#152838;border:0;border-radius:8px;margin:8px 0}output{float:right;color:#52d6ff}
 </style>
-<main><small>CROSSHAIR TWEAK / 1.1.1</small><h1>Import your image</h1>
-<p>Choose a transparent PNG for clean edges. Photos keep their background. Processing stays on this device.</p>
+<main><small>CROSSHAIR TWEAK / 2.0</small><h1>Import your image</h1>
+<p>Choose a transparent PNG for clean edges. For a solid background, try edge removal. Processing stays on this device.</p>
 <div class="stage"><canvas width="96" height="96" aria-label="Crosshair preview"></canvas></div>
 <label>Choose image<input type="file" accept="image/png,image/jpeg,image/webp,image/heic" aria-label="Choose image"></label>
+<fieldset><label for="cut">Background</label>
+<select id="cut"><option value="keep">Keep original</option><option value="auto">Remove corner colour</option><option value="white">Remove white</option><option value="black">Remove black</option></select>
+<div id="controls" hidden><label for="tol">Tolerance <output id="num">32</output></label><input id="tol" type="range" min="0" max="145" value="32"></div></fieldset>
 <p id="msg" role="status">The preview shows a sample. Choose your own image to start.</p>
 <button disabled>Copy image code</button>
 <textarea readonly hidden aria-label="Image code"></textarea>
-<p>In JinSB, open <b>Crosshair Tweak</b>. Paste into <b>Image code</b>, choose <b>Style → Image</b> and adjust <b>Image size</b>.</p>
+<p>In JinSB, open <b>Crosshair Tweak</b>. Paste into the selected preset’s <b>Image code</b>, choose <b>Style → Image</b> and adjust <b>Image size</b>.</p>
 <p>Keep the code private. Anyone with the code can recover the small picture.</p></main>
 <script>
 const $=s=>document.querySelector(s), canvas=$('canvas'), ctx=canvas.getContext('2d'),button=$('button'),box=$('textarea'),statusLine=$('#msg');
 ctx.fillStyle='#00bfff';for(const [x,y,w,h] of [[15,45,21,6],[60,45,21,6],[45,15,6,21],[45,60,6,21],[44,44,8,8]])ctx.fillRect(x,y,w,h);
-let seq=0;
+let seq=0, original=null;
+function drawPreview() {
+ const mode=$('#cut').value, tolerance=Number($('#tol').value);
+ $('#controls').hidden=mode==='keep';$('#num').textContent=tolerance;
+ if (!original) return;
+ box.value='';box.hidden=true;button.disabled=true;
+ const frame=ctx.createImageData(96,96), p=frame.data;
+ p.set(original);
+ if(mode!=='keep'){
+  const w=96, count=w*w, q=[],seen=new Uint8Array(count);
+  let bg=mode==='white'?[255,255,255]:[0,0,0];
+  if(mode==='auto'){
+   // Sample the four corners of the actual image rectangle, ignoring padding.
+   let x0=w,y0=w,x1=-1,y1=-1;
+   for(let i=0;i<count;i++)if(p[i*4+3]>180){
+    const x=i%w,y=i/w|0;x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);
+   }
+   const sample=[];
+   for(const x of [x0,x1])for(const y of [y0,y1]){
+    const k=4*(x+y*w);if(p[k+3]>180)sample.push([p[k],p[k+1],p[k+2]]);
+   }
+   if(!sample.length){ctx.putImageData(frame,0,0);statusLine.textContent='No opaque corners. Choose Keep original, white or black.';return;}
+   bg=[0,1,2].map(c=>sample.map(a=>a[c]).sort((a,b)=>a-b)[sample.length>>1]);
+  }
+  function visit(i){
+   if(seen[i])return;
+   seen[i]=1;
+   const k=i*4,dist=Math.max(...bg.map((v,c)=>Math.abs(v-p[k+c])));
+   if(p[k+3]===0 || dist<=tolerance){p[k+3]=0;q.push(i);}
+   else if(dist<tolerance+10)p[k+3]=Math.round(p[k+3]*(dist-tolerance)/10);
+  }
+  for(let i=0;i<w;i++){visit(i);visit(count-w+i);visit(i*w);visit(i*w+w-1);}
+  for(let j=0;j<q.length;j++){
+   const i=q[j];if(i%w)visit(i-1);if(i%w<w-1)visit(i+1);
+   if(i>=w)visit(i-w);if(i<count-w)visit(i+w);
+  }
+ }
+ ctx.putImageData(frame,0,0);
+ if(!p.some((v,i)=>i%4===3&&v)){statusLine.textContent='Image is empty. Lower tolerance or keep the original.';return;}
+ const code=canvas.toDataURL('image/png').split(',')[1];
+ if(code.length>65536){statusLine.textContent='Try a simpler image.';return;}
+ box.value=code;button.disabled=false;
+ statusLine.textContent='Ready · 96 × 96 PNG · Check the edges before copying.';
+}
+$('#cut').onchange=drawPreview;
+$('#tol').oninput=drawPreview;
 $('input').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
- const now=++seq;button.disabled=true;box.hidden=true;box.value='';ctx.clearRect(0,0,96,96);
+ original=null;const now=++seq;button.disabled=true;box.hidden=true;box.value='';ctx.clearRect(0,0,96,96);
  statusLine.textContent='Preparing preview…';
  const img=new Image(),url=URL.createObjectURL(f);
  try{
@@ -27,10 +76,8 @@ $('input').onchange=async e=>{
  img.src=url;await img.decode();if(seq!==now)return;
  const factor=96/Math.max(img.naturalWidth,img.naturalHeight),w=img.naturalWidth*factor,h=img.naturalHeight*factor;
  ctx.imageSmoothingQuality='high';ctx.drawImage(img,(96-w)/2,(96-h)/2,w,h);
- if(!ctx.getImageData(0,0,96,96).data.some((x,i)=>i%4===3&&x))throw Error();
- box.value=canvas.toDataURL('image/png').split(',')[1];
- if(box.value.length>65536)throw Error();
- statusLine.textContent='Ready · 96 × 96 PNG · Transparency preserved';button.disabled=false;
+ original=ctx.getImageData(0,0,96,96).data.slice();
+ drawPreview();
  }catch{if(seq===now)statusLine.textContent='Try a visible PNG or JPEG under 24 MB.'}
  finally{URL.revokeObjectURL(url)}
 };
