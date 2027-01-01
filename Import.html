@@ -1,34 +1,172 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Crosshair Tweak · Image import</title>
+<title>Crosshair Studio</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09121d;color:#edf7ff;font:16px/1.45 system-ui}main{max-width:460px;margin:auto;padding:32px 20px}small{color:#65d8ff;font-weight:700;letter-spacing:2px}h1{margin:7px 0;font-size:30px}p{color:#b5c7d9;margin:8px 0 16px}.stage{border:1px solid #354a60;height:210px;border-radius:20px;display:grid;place-items:center;background:repeating-conic-gradient(#23384a 0 25%,#1b2e40 0 50%) 0/24px 24px}canvas{width:96px;height:96px}label,button{position:relative;display:block;text-align:center;width:100%;background:#16324a;color:white;border:0;font:600 16px system-ui;border-radius:13px;padding:15px;margin:14px 0;cursor:pointer}input[type=file]{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}label:focus-within{outline:2px solid cyan}button{background:#42cbff;color:#041723}button:disabled{opacity:.5}textarea{width:100%;background:#132336;color:white;border-radius:8px;font-size:16px}b{color:white}#msg{font-size:14px}
-fieldset{border:1px solid #354a60;border-radius:16px;padding:14px}fieldset label{background:transparent;text-align:left;padding:0;margin:0;font:inherit}select,input[type=range]{width:100%;accent-color:#42cbff}select{font:inherit;padding:8px;color:white;background:#152838;border:0;border-radius:8px;margin:8px 0}output{float:right;color:#52d6ff}
+*{box-sizing:border-box}body{margin:auto;max-width:580px;padding:24px 16px 64px;background:#08121e;color:#f2f9ff;font:16px/1.45 system-ui}h1{margin:0 0 12px;letter-spacing:-1px}small{color:#5eddff;letter-spacing:2px;font-weight:bold}p{font-size:14px;color:#b1cadb}section{border:1px solid #2c4459;border-radius:18px;margin:12px 0;padding:16px;background:#101f30}summary{font-weight:700;cursor:pointer}canvas{display:block;width:100%;height:174px;border-radius:16px;background:radial-gradient(ellipse at center,#24394b,#09131d);touch-action:none;border:1px solid #405770;position:sticky;top:4px;z-index:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:14px;display:block;color:#cce2f3}button,select,input,textarea{font:inherit;accent-color:#4ad6ff;max-width:100%}button,select,textarea,input[type=color]{border:1px solid #43607a;border-radius:11px;color:inherit;background:#1a3044;padding:10px;width:100%;margin:5px 0;min-height:43px}button{font-weight:650;cursor:pointer}input[type=range]{display:block;width:100%;height:26px}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}input[type=file]{display:block;margin:10px 0}output{float:right;color:#77dbff}.primary{background:#57dcff;color:#021528}button:disabled{opacity:.45}textarea{height:75px;font-size:16px}#msg{color:#73defe}#coords{font-variant-numeric:tabular-nums}#art{position:absolute;left:-10000px}
 </style>
-<main><small>CROSSHAIR TWEAK / 2.0</small><h1>Import your image</h1>
-<p>Choose a transparent PNG for clean edges. For a solid background, try edge removal. Processing stays on this device.</p>
-<div class="stage"><canvas width="96" height="96" aria-label="Crosshair preview"></canvas></div>
-<label>Choose image<input type="file" accept="image/png,image/jpeg,image/webp,image/heic" aria-label="Choose image"></label>
-<fieldset><label for="cut">Background</label>
-<select id="cut"><option value="keep">Keep original</option><option value="auto">Remove corner colour</option><option value="white">Remove white</option><option value="black">Remove black</option></select>
-<div id="controls" hidden><label for="tol">Tolerance <output id="num">32</output></label><input id="tol" type="range" min="0" max="145" value="32"></div></fieldset>
-<p id="msg" role="status">The preview shows a sample. Choose your own image to start.</p>
-<button disabled>Copy image code</button>
-<textarea readonly hidden aria-label="Image code"></textarea>
-<p>In JinSB, open <b>Crosshair Tweak</b>. Paste into the selected preset’s <b>Image code</b>, choose <b>Style → Image</b> and adjust <b>Image size</b>.</p>
-<p>Keep the code private. Anyone with the code can recover the small picture.</p></main>
+<main><small>CROSSHAIR TWEAK / 3.0</small><h1>Crosshair Studio</h1>
+<canvas id="stage" width="960" height="348" aria-label="Live preview, drag to reposition"></canvas>
+<div class="grid"><label><input id="lock" type="checkbox" checked> Position lock</label><button id="center">Centre</button></div>
+<p id="coords"></p>
+<section><label>Design<select id="shape"></select></label><div class="grid">
+<label>Colour<input type="color" id="color" value="#00bfff"></label><label>Second colour<input type="color" id="second" value="#ff56b9"></label>
+<label><input type="checkbox" id="gradient"> Gradient</label><label><input type="checkbox" id="rgb"> RGB cycle</label>
+<label><input type="checkbox" id="outline" checked> Outline</label>
+<label>Motion<select id="motion"><option>Still</option><option>Spin</option><option>Pulse</option><option>Breathe</option></select></label></div>
+<details><summary>Size, glow and position</summary><div id="sliders" class="grid"></div></details></section>
+<section><strong>Custom picture or GIF</strong>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/heic,image/gif" aria-label="Choose a picture or GIF">
+<label>Background<select id="cut"><option value="keep">Keep original</option><option value="white">Remove white</option><option value="black">Remove black</option><option value="auto">Remove corner colour</option></select></label>
+<label>Tolerance<input type="range" min="0" max="145" value="32" id="tol"></label>
+<p>Local conversion. Animated GIFs use up to 24 frames with averaged timing. Reimport the original to edit its background.</p>
+<button id="image" disabled>Copy image code</button></section>
+<section><strong>Share a preset</strong>
+<p>Copy your current design or paste a CH3 code and tap Load. Paste the result in a JinSB slot’s Shared preset code field. Picture presets include the image itself.</p>
+<textarea id="code" placeholder="CH3 code" aria-label="Preset or image code" spellcheck="false"></textarea>
+<div class="grid"><button id="load">Load code</button><button id="copy" class="primary">Copy preset</button></div></section>
+<p id="msg" role="status">Your images stay on this device.</p></main>
 <script>
-const $=s=>document.querySelector(s), canvas=$('canvas'), ctx=canvas.getContext('2d'),button=$('button'),box=$('textarea'),statusLine=$('#msg');
-ctx.fillStyle='#00bfff';for(const [x,y,w,h] of [[15,45,21,6],[60,45,21,6],[45,15,6,21],[45,60,6,21],[44,44,8,8]])ctx.fillRect(x,y,w,h);
-let seq=0, original=null;
-function drawPreview() {
- const mode=$('#cut').value, tolerance=Number($('#tol').value);
- $('#controls').hidden=mode==='keep';$('#num').textContent=tolerance;
- if (!original) return;
- box.value='';box.hidden=true;button.disabled=true;
- const frame=ctx.createImageData(96,96), p=frame.data;
- p.set(original);
- if(mode!=='keep'){
+
+// Shared geometry: x and y are offsets from centre, angle is in degrees.
+const styles=['Cross + dot','Cross','Dot','X','X + dot','T','Inverted T','Chevron','Twin chevrons','Diamond','Diamond + dot','Box','Box + dot','Corners','Corners + dot','Triangle','Star','Twin bars','Four dots','Burst'];
+function geometry(o) {
+  const out=[], t=o.weight,g=o.gap,l=o.length,d=o.dot,r=Math.max(3,g+l/2);
+  function bar(x,y,w,h,a=0,round=false){out.push({x,y,w,h,a,round});}
+  function dot(x=0,y=0){bar(x,y,d,d,0,true);}
+  function rays(n,angle=0,skip=-1){
+    for(let i=0;i<n;i++)if(i!==skip){
+      const a=angle+i*360/n,b=a*Math.PI/180;
+      bar(Math.cos(b)*(g+l/2),Math.sin(b)*(g+l/2),l,t,a);
+    }
+  }
+  function polygon(n,start){
+    const dist=r*Math.cos(Math.PI/n),length=2*r*Math.sin(Math.PI/n)+t/2;
+    for(let i=0;i<n;i++){
+      const a=start+180/n+i*360/n,b=a*Math.PI/180;
+      bar(Math.cos(b)*dist,Math.sin(b)*dist,length,t,a+90);
+    }
+  }
+  function chevron(y){for(const s of [-1,1])bar(s*(l+g)*.35,y,l+g+t/2,t,45*s);}
+  switch(o.shape){
+    case 'Dot':dot();break;
+    case 'X':case 'X + dot':rays(4,45);break;
+    case 'T':rays(4,0,3);break;
+    case 'Inverted T':rays(4,0,1);break;
+    case 'Chevron':chevron(0);break;
+    case 'Twin chevrons':chevron(-r*.55);chevron(r*.55);break;
+    case 'Diamond':case 'Diamond + dot':polygon(4,0);break;
+    case 'Box':case 'Box + dot':polygon(4,45);break;
+    case 'Corners':case 'Corners + dot':
+      for(const x of [-1,1])for(const y of [-1,1]){
+        bar(x*(g+l/2),y*(g+l),l+t,t);
+        bar(x*(g+l),y*(g+l/2),t,l+t);
+      }break;
+    case 'Triangle':polygon(3,-90);break;
+    case 'Star':rays(5,-90);break;
+    case 'Twin bars':rays(2);break;
+    case 'Four dots':dot(r,0);dot(-r,0);dot(0,r);dot(0,-r);break;
+    case 'Burst':rays(8);break;
+    default:rays(4);
+  }
+  if(o.shape.endsWith(' + dot'))dot();
+  return out;
+}
+
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const limits={length:[7,2,24],weight:[2,1,6],gap:[4,0,16],dot:[3,1,12],side:[32,8,96],alpha:[95,15,100],glow:[0,0,14],x:[0,-160,160],y:[0,-160,160],period:[4,1,12]};
+const motions=['Still','Pulse','Spin','Breathe'];
+function hex(v,f){const s=String(v||'').trim().replace(/^#/,'');return /^[a-f0-9]{6}$/i.test(s)?s:f;}
+function norm(v){
+  const o={};
+  for(const k of Object.keys(limits)){
+    const [f,a,b]=limits[k];o[k]=clamp(v[k]!=null&&isFinite(+v[k])?Math.round(+v[k]):f,a,b);
+  }
+  for(const k of ['outline','rgb','gradient'])o[k]=v[k]===true||+v[k]===1;
+  o.color=hex(v.color,'00BFFF');o.second=hex(v.second,'FF56B9');
+  o.shape=styles.includes(v.shape)||v.shape==='Image'?v.shape:styles[0];
+  o.motion=motions.includes(v.motion)?v.motion:'Still';
+  o.png=typeof v.png==='string'&&v.png.length<=66000?v.png.trim():'';
+  return o;
+}
+function decodePreset(s){
+  if(typeof s!=='string'||s.length>68000||!s.trim().startsWith('CH3:'))return null;
+  try{
+    const v=JSON.parse(s.trim().slice(4));
+    if(v&&typeof v.shape==='string'&&(styles.includes(v.shape)||v.shape==='Image'))return norm(v);
+  }catch(e){}
+  return null;
+}
+function encodePreset(o){const v=norm(o);if(v.shape!=='Image')delete v.png;return 'CH3:'+JSON.stringify(v);}
+
+// Decode small GIFs locally, including transparency, local palettes and disposal.
+function decodeGif(bytes){
+ let p=0;
+ const byte=()=>{if(p>=bytes.length)throw Error('Short GIF');return bytes[p++]};
+ const word=()=>byte()+256*byte();
+ const take=n=>{if(n>bytes.length-p)throw Error('Short block');p+=n;return bytes.subarray(p-n,p)};
+ function blocks(){const pieces=[];let n,total=0;while((n=byte())){pieces.push(take(n));total+=n}
+ const buf=new Uint8Array(total);let at=0;for(const a of pieces){buf.set(a,at);at+=a.length}return buf;}
+ if(!/^GIF8[79]a$/.test(String.fromCharCode(...take(6))))throw Error('GIF header');
+ const w=word(),h=word(),flags=byte();take(2);
+ if(!w||!h||w*h>1048576)throw Error('Large GIF');
+ const global=flags&128?take(6<<(flags&7)):null;
+ const surface=document.createElement('canvas');surface.width=w;surface.height=h;
+ const paint=surface.getContext('2d'),pix=paint.createImageData(w,h),out=[];
+ let delay=100,transparent=-1,dispose=0;
+ while(p<bytes.length&&out.length<25){
+  const type=byte();if(type===59)break;
+  if(type===33){
+    if(byte()===249){if(byte()!==4)throw Error();const ctl=byte();delay=clamp(word()*10||100,60,1000);const idx=byte();transparent=ctl&1?idx:-1;dispose=(ctl>>2)&7;byte();}
+    else blocks();
+    continue;
+  }
+  if(type!==44)throw Error('GIF descriptor');
+  const x=word(),y=word(),a=word(),b=word(),f=byte();
+  if(!a||!b||a+x>w||b+y>h)throw Error('GIF rectangle');
+  const palette=f&128?take(6<<(f&7)):global, min=byte();
+  if(!palette||min<2||min>8)throw Error('GIF palette');
+  const data=blocks(),clear=1<<min,end=clear+1;
+  const prefix=new Uint16Array(4096),suffix=new Uint8Array(4096),stack=new Uint8Array(4097),indices=new Uint8Array(a*b);
+  let width=min+1,next=end+1,old=-1,first=0,bit=0,k=0;
+  while(k<indices.length&&bit+width<=data.length*8){
+    const j=bit>>3,code=((data[j]|(data[j+1]<<8)|(data[j+2]<<16))>>>(bit&7))&((1<<width)-1);
+    bit+=width;
+    if(code===end)break;
+    if(code===clear){width=min+1;next=end+1;old=-1;continue;}
+    if(code>next||(code===next&&old<0))throw Error('GIF code');
+    let q=code,sp=0;
+    if(q===next){stack[sp++]=first;q=old;}
+    while(q>=clear){if(q<=end||q>=next||sp>=4096)throw Error();stack[sp++]=suffix[q];q=prefix[q];}
+    first=q;indices[k++]=q;while(sp&&k<indices.length)indices[k++]=stack[--sp];
+    if(old>=0&&next<4096){prefix[next]=old;suffix[next++]=first;if(next===1<<width&&width<12)width++;}
+    old=code;
+  }
+  if(k!==indices.length)throw Error('GIF incomplete');
+  const prior=dispose===3?pix.data.slice():null;
+  const rows=[];
+  for(const [start,step] of (f&64?[[0,8],[4,8],[2,4],[1,2]]:[[0,1]]))for(let row=start;row<b;row+=step)rows.push(row);
+  for(let n=0;n<indices.length;n++){
+    const idx=indices[n];if(idx===transparent)continue;
+    const dest=4*((y+rows[Math.floor(n/a)])*w+x+n%a);
+    if(3*idx+2>=palette.length)throw Error();
+    for(let c=0;c<3;c++)pix.data[dest+c]=palette[idx*3+c];
+    pix.data[dest+3]=255;
+  }
+  paint.putImageData(pix,0,0);out.push({pixels:fit(surface,w,h),delay});
+  if(dispose===3)pix.data.set(prior);
+  if(dispose===2)for(let r=y;r<y+b;r++)pix.data.fill(0,(r*w+x)*4,(r*w+x+a)*4);
+  dispose=0;transparent=-1;delay=100;
+ }
+ if(!out.length)throw Error('Empty GIF');
+ return out;
+}
+function fit(image,w,h){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=96;
+ const ctx=canvas.getContext('2d'),z=96/Math.max(w,h);
+ ctx.drawImage(image,(96-w*z)/2,(96-h*z)/2,w*z,h*z);return ctx.getImageData(0,0,96,96).data;
+}
+
+function cut(p,mode,tolerance){ if(mode!=='keep'){
   const w=96, count=w*w, q=[],seen=new Uint8Array(count);
   let bg=mode==='white'?[255,255,255]:[0,0,0];
   if(mode==='auto'){
@@ -41,7 +179,7 @@ function drawPreview() {
    for(const x of [x0,x1])for(const y of [y0,y1]){
     const k=4*(x+y*w);if(p[k+3]>180)sample.push([p[k],p[k+1],p[k+2]]);
    }
-   if(!sample.length){ctx.putImageData(frame,0,0);statusLine.textContent='No opaque corners. Choose Keep original, white or black.';return;}
+   if(!sample.length){throw Error('No opaque corners. Pick a background colour.');}
    bg=[0,1,2].map(c=>sample.map(a=>a[c]).sort((a,b)=>a-b)[sample.length>>1]);
   }
   function visit(i){
@@ -57,32 +195,134 @@ function drawPreview() {
    if(i>=w)visit(i-w);if(i<count-w)visit(i+w);
   }
  }
- ctx.putImageData(frame,0,0);
- if(!p.some((v,i)=>i%4===3&&v)){statusLine.textContent='Image is empty. Lower tolerance or keep the original.';return;}
- const code=canvas.toDataURL('image/png').split(',')[1];
- if(code.length>65536){statusLine.textContent='Try a simpler image.';return;}
- box.value=code;button.disabled=false;
- statusLine.textContent='Ready · 96 × 96 PNG · Check the edges before copying.';
 }
-$('#cut').onchange=drawPreview;
-$('#tol').oninput=drawPreview;
-$('input').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;
- original=null;const now=++seq;button.disabled=true;box.hidden=true;box.value='';ctx.clearRect(0,0,96,96);
- statusLine.textContent='Preparing preview…';
- const img=new Image(),url=URL.createObjectURL(f);
+const el=id=>document.getElementById(id),stage=el('stage'),ctx=stage.getContext('2d');
+const labels={length:'Length',weight:'Thickness',gap:'Gap',dot:'Dot',side:'Image size',alpha:'Opacity',glow:'Glow',x:'X',y:'Y',period:'Cycle seconds'};
+for(const name of styles.concat('Image'))el('shape').add(new Option(name,name));
+for(const [k,[f,a,b]] of Object.entries(limits)){
+ const label=document.createElement('label');label.innerHTML=labels[k]+'<output id="out-'+k+'"></output><input type="range" id="'+k+'" min="'+a+'" max="'+b+'" value="'+f+'">';
+ el('sliders').append(label);
+}
+const say=t=>el('msg').textContent=t;
+let originals=[],images=[],png='',ms=100,serial=0,dragging=null,previousTime=0;
+function ui(){
+ const raw={png};for(const k of Object.keys(norm({})))if(k!=='png')raw[k]=el(k).type==='checkbox'?el(k).checked:el(k).value;
+ return norm(raw);
+}
+function display(o){
+ for(const k of Object.keys(o))if(k!=='png'){
+  const e=el(k);
+  if(e.type==='checkbox')e.checked=o[k];else e.value=e.type==='color'?'#'+o[k]:o[k];
+ }
+}
+function preview(now){
+ requestAnimationFrame(preview);if(now-previousTime<32)return;previousTime=now;
+ const o=ui(),w=stage.clientWidth,h=stage.clientHeight;
+ if(!w||!h)return;
+ for(const k of Object.keys(limits))el('out-'+k).textContent=o[k];
+ const z=Math.min(w/480,h/480);
+ el('coords').textContent='X '+o.x+'  ·  Y '+o.y+'  ·  '+(el('lock').checked?'Locked':'Drag the preview');
+ const angle=now/1000/o.period*2*Math.PI,beat=(1-Math.cos(angle))/2;
+ ctx.setTransform(stage.width/w,0,0,stage.height/h,0,0);ctx.clearRect(0,0,w,h);ctx.save();
+ ctx.translate(w/2+o.x*z,h/2+o.y*z);
+ ctx.globalAlpha=o.alpha/100*(o.motion==='Breathe'?1-.64*beat:1);
+ if(o.motion==='Spin')ctx.rotate(angle);
+ const scale=(o.motion==='Pulse'?1+.2*beat:1)*1.35;ctx.scale(scale,scale);
+ const c=o.rgb?'hsl('+angle*57.296+' 94% 56%)':'#'+o.color;
+ const c2=o.rgb?'hsl('+(angle*57.296+100)+' 94% 56%)':'#'+o.second;
+ const pic=o.shape==='Image'&&images.length;
+ ctx.shadowColor=c;ctx.shadowBlur=(o.glow||(pic&&o.rgb?5:0))*2;
+ if(pic)ctx.drawImage(images[Math.floor(now/ms)%images.length],-o.side/2,-o.side/2,o.side,o.side);
+ else for(const pad of (o.outline?[1,0]:[0]))for(const b of geometry(o.shape==='Image'?{...o,shape:styles[0]}:o)){
+   ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a*Math.PI/180);
+   const x=b.w/2+pad,y=b.h/2+pad;
+   const g=ctx.createLinearGradient(-x,-y,x,y);g.addColorStop(0,c);g.addColorStop(1,c2);
+   ctx.fillStyle=pad?'#000c':o.gradient?g:c;
+   if(b.round){ctx.beginPath();ctx.arc(0,0,x,0,Math.PI*2);ctx.fill();}else ctx.fillRect(-x,-y,x*2,y*2);
+   ctx.restore();
+ }
+ ctx.restore();
+}
+requestAnimationFrame(preview);
+stage.onpointerdown=e=>{if(!el('lock').checked){stage.setPointerCapture(e.pointerId);dragging=[e.clientX,e.clientY,+el('x').value,+el('y').value];}};
+stage.onpointermove=e=>{
+ if(!dragging||el('lock').checked)return;
+ const z=Math.min(stage.clientWidth,stage.clientHeight)/480;
+ el('x').value=dragging[2]+(e.clientX-dragging[0])/z;
+ el('y').value=dragging[3]+(e.clientY-dragging[1])/z;
+};
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=()=>dragging=null;
+el('center').onclick=()=>{el('x').value=el('y').value=0};
+function convert(){
+ if(!originals.length)return;
+ images=[];png='';el('image').disabled=true;
  try{
- if(f.size>24000000||!/^(image\/(png|jpeg|webp|heic|heif))$/i.test(f.type))throw Error();
- img.src=url;await img.decode();if(seq!==now)return;
- const factor=96/Math.max(img.naturalWidth,img.naturalHeight),w=img.naturalWidth*factor,h=img.naturalHeight*factor;
- ctx.imageSmoothingQuality='high';ctx.drawImage(img,(96-w)/2,(96-h)/2,w,h);
- original=ctx.getImageData(0,0,96,96).data.slice();
- drawPreview();
- }catch{if(seq===now)statusLine.textContent='Try a visible PNG or JPEG under 24 MB.'}
+  const all=originals.map(f=>{
+   const tmp=document.createElement('canvas');tmp.width=tmp.height=96;
+   const t=tmp.getContext('2d'),frame=t.createImageData(96,96);
+   frame.data.set(f.pixels);cut(frame.data,el('cut').value,+el('tol').value);
+   t.putImageData(frame,0,0);return tmp;
+  });
+  if(!all.some(a=>a.getContext('2d').getImageData(0,0,96,96).data.some((v,i)=>i%4===3&&v)))throw Error('Empty image. Reduce tolerance.');
+  for(const size of [96,72,48,32,24,16]){
+    const codes=all.map(f=>{
+     const cv=document.createElement('canvas');cv.width=cv.height=size;cv.getContext('2d').drawImage(f,0,0,size,size);return cv.toDataURL('image/png').split(',')[1];
+    });
+    const code=codes.length===1?codes[0]:'GIF3:'+ms+':'+codes.join(':');
+    if(code.length<=65536){
+     png=code;images=all;el('image').disabled=false;el('shape').value='Image';
+     say('Ready · '+size+' px · '+all.length+' frame(s)');return;
+    }
+  }
+  throw Error('Try a shorter GIF.');
+ }catch(e){say(e.message);}
+}
+el('cut').onchange=convert;el('tol').onchange=convert;
+el('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ const n=++serial;originals=[];images=[];png='';el('image').disabled=true;
+ const url=URL.createObjectURL(f);
+ try{
+   if(f.size>12000000)throw Error('Choose a file under 12 MB.');
+   let data;
+   if(f.type==='image/gif'||/\.gif$/i.test(f.name)){
+     data=decodeGif(new Uint8Array(await f.arrayBuffer()));
+     if(data.length>24)throw Error('Choose a GIF with at most 24 frames.');
+   }else{
+     const img=new Image();img.src=url;await img.decode();
+     data=[{pixels:fit(img,img.naturalWidth,img.naturalHeight),delay:100}];
+   }
+   if(serial!==n)return;
+   originals=data;ms=Math.round(data.reduce((s,v)=>s+v.delay,0)/data.length);convert();
+ }catch(e){if(n===serial)say(e.message||'Choose a smaller PNG or GIF.');}
  finally{URL.revokeObjectURL(url)}
 };
-button.onclick=async()=>{
- try{await navigator.clipboard.writeText(box.value);statusLine.textContent='Copied. Paste into Image code in JinSB.'}
- catch{box.hidden=false;box.focus();box.select();box.setSelectionRange(0,box.value.length);statusLine.textContent='Press and hold the selected text, then choose Copy.'}
+async function copy(s){
+ const box=el('code');box.value=s;
+ try{await navigator.clipboard.writeText(s);say('Copied. Paste into JinSB.');}
+ catch(e){box.focus();box.select();box.setSelectionRange(0,s.length);say('Press and hold the selection and choose Copy.');}
+}
+el('image').onclick=()=>copy(png);
+el('copy').onclick=()=>{const o=ui();if(o.shape==='Image'&&!png)return say('Choose an image first.');copy(encodePreset(o));};
+el('load').onclick=async()=>{
+ const n=++serial,raw=el('code').value.trim(),o=decodePreset(raw);
+ if(!o)return say('Check the CH3 preset code.');
+ try{
+   const list=[];
+   if(o.shape==='Image'){
+     const data=o.png.startsWith('GIF3:')?o.png.split(':'):['PNG',100,o.png];
+     if(data.length<3||data.length>27)throw Error();
+     for(const s of data.slice(2)){
+       if(!/^iVBORw0KGgoAAAANSUhEUg[A-Za-z0-9+/]*={0,2}$/.test(s))throw Error();
+       const bytes=Uint8Array.from(atob(s.slice(0,32)),c=>c.charCodeAt(0));
+       const v=new DataView(bytes.buffer);if(v.getUint32(16)>256||v.getUint32(20)>256)throw Error();
+       const img=new Image();img.src='data:image/png;base64,'+s;await img.decode();list.push(img);
+     }
+     if(n!==serial)return;
+     ms=clamp(+data[1]||100,60,1000);
+   }
+   originals=[];images=list;png=o.png;el('image').disabled=!list.length;display(o);say('Preset loaded.');
+ }catch(e){say('Invalid picture in preset.');}
 };
+
 </script></html>

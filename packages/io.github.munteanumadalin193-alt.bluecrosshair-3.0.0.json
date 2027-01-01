@@ -1,0 +1,581 @@
+{
+ "id": "io.github.munteanumadalin193-alt.bluecrosshair",
+ "name": "Crosshair Tweak",
+ "version": "3.0.0",
+ "author": "munteanumadalin193-alt",
+ "description": "20 designs, gradients, floating preset controls, adaptive opacity, game filter, animated pictures and share codes.",
+ "section": "Utilities",
+ "prefs": [
+  {
+   "key": "slot",
+   "title": "Active preset",
+   "kind": "choice",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "default": "A"
+  },
+  {
+   "key": "menu",
+   "title": "Floating editor",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "adaptive",
+   "title": "Adaptive opacity",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "games",
+   "title": "Selected games only",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "gameIDs",
+   "title": "Game bundle IDs, comma separated",
+   "kind": "text",
+   "default": "com.roblox.robloxmobile"
+  },
+  {
+   "kind": "note",
+   "title": "Use the floating editor to adjust and copy a preset. Paste a shared code into a slot to override its settings. Clear it to restore them."
+  },
+  {
+   "kind": "note",
+   "title": "PRESET A"
+  },
+  {
+   "key": "share",
+   "title": "A · Shared preset code",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "shape",
+   "title": "A · Style",
+   "kind": "choice",
+   "options": [
+    "Cross + dot",
+    "Cross",
+    "Dot",
+    "X",
+    "X + dot",
+    "T",
+    "Inverted T",
+    "Chevron",
+    "Twin chevrons",
+    "Diamond",
+    "Diamond + dot",
+    "Box",
+    "Box + dot",
+    "Corners",
+    "Corners + dot",
+    "Triangle",
+    "Star",
+    "Twin bars",
+    "Four dots",
+    "Burst",
+    "Image"
+   ],
+   "default": "Cross + dot"
+  },
+  {
+   "key": "png",
+   "title": "A · Image code",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "side",
+   "title": "A · Image size (pt)",
+   "kind": "slider",
+   "min": 8,
+   "max": 96,
+   "step": 2,
+   "default": 32
+  },
+  {
+   "key": "color",
+   "title": "A · Colour (hex)",
+   "kind": "text",
+   "default": "00BFFF"
+  },
+  {
+   "key": "gradient",
+   "title": "A · Gradient",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "second",
+   "title": "A · Second colour",
+   "kind": "text",
+   "default": "FF56B9"
+  },
+  {
+   "key": "length",
+   "title": "A · Arm length",
+   "kind": "slider",
+   "min": 2,
+   "max": 24,
+   "step": 1,
+   "default": 7
+  },
+  {
+   "key": "gap",
+   "title": "A · Centre gap radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 16,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "key": "weight",
+   "title": "A · Thickness",
+   "kind": "slider",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 2
+  },
+  {
+   "key": "dot",
+   "title": "A · Dot diameter",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 3
+  },
+  {
+   "key": "outline",
+   "title": "A · Dark outline",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "alpha",
+   "title": "A · Opacity (%)",
+   "kind": "slider",
+   "min": 15,
+   "max": 100,
+   "step": 5,
+   "default": 95
+  },
+  {
+   "key": "rgb",
+   "title": "A · RGB cycle",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "glow",
+   "title": "A · Glow radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 14,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "x",
+   "title": "A · X offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "y",
+   "title": "A · Y offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "motion",
+   "title": "A · Animation",
+   "kind": "choice",
+   "options": [
+    "Still",
+    "Pulse",
+    "Spin",
+    "Breathe"
+   ],
+   "default": "Still"
+  },
+  {
+   "key": "period",
+   "title": "A · Cycle seconds",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "kind": "note",
+   "title": "PRESET B"
+  },
+  {
+   "key": "b_share",
+   "title": "B · Shared preset code",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "b_shape",
+   "title": "B · Style",
+   "kind": "choice",
+   "options": [
+    "Cross + dot",
+    "Cross",
+    "Dot",
+    "X",
+    "X + dot",
+    "T",
+    "Inverted T",
+    "Chevron",
+    "Twin chevrons",
+    "Diamond",
+    "Diamond + dot",
+    "Box",
+    "Box + dot",
+    "Corners",
+    "Corners + dot",
+    "Triangle",
+    "Star",
+    "Twin bars",
+    "Four dots",
+    "Burst",
+    "Image"
+   ],
+   "default": "Dot"
+  },
+  {
+   "key": "b_png",
+   "title": "B · Image code",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "b_side",
+   "title": "B · Image size (pt)",
+   "kind": "slider",
+   "min": 8,
+   "max": 96,
+   "step": 2,
+   "default": 32
+  },
+  {
+   "key": "b_color",
+   "title": "B · Colour (hex)",
+   "kind": "text",
+   "default": "56FFC7"
+  },
+  {
+   "key": "b_gradient",
+   "title": "B · Gradient",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "b_second",
+   "title": "B · Second colour",
+   "kind": "text",
+   "default": "FF56B9"
+  },
+  {
+   "key": "b_length",
+   "title": "B · Arm length",
+   "kind": "slider",
+   "min": 2,
+   "max": 24,
+   "step": 1,
+   "default": 7
+  },
+  {
+   "key": "b_gap",
+   "title": "B · Centre gap radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 16,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "key": "b_weight",
+   "title": "B · Thickness",
+   "kind": "slider",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 2
+  },
+  {
+   "key": "b_dot",
+   "title": "B · Dot diameter",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 5
+  },
+  {
+   "key": "b_outline",
+   "title": "B · Dark outline",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "b_alpha",
+   "title": "B · Opacity (%)",
+   "kind": "slider",
+   "min": 15,
+   "max": 100,
+   "step": 5,
+   "default": 95
+  },
+  {
+   "key": "b_rgb",
+   "title": "B · RGB cycle",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "b_glow",
+   "title": "B · Glow radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 14,
+   "step": 1,
+   "default": 5
+  },
+  {
+   "key": "b_x",
+   "title": "B · X offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "b_y",
+   "title": "B · Y offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "b_motion",
+   "title": "B · Animation",
+   "kind": "choice",
+   "options": [
+    "Still",
+    "Pulse",
+    "Spin",
+    "Breathe"
+   ],
+   "default": "Still"
+  },
+  {
+   "key": "b_period",
+   "title": "B · Cycle seconds",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "kind": "note",
+   "title": "PRESET C"
+  },
+  {
+   "key": "c_share",
+   "title": "C · Shared preset code",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "c_shape",
+   "title": "C · Style",
+   "kind": "choice",
+   "options": [
+    "Cross + dot",
+    "Cross",
+    "Dot",
+    "X",
+    "X + dot",
+    "T",
+    "Inverted T",
+    "Chevron",
+    "Twin chevrons",
+    "Diamond",
+    "Diamond + dot",
+    "Box",
+    "Box + dot",
+    "Corners",
+    "Corners + dot",
+    "Triangle",
+    "Star",
+    "Twin bars",
+    "Four dots",
+    "Burst",
+    "Image"
+   ],
+   "default": "Cross"
+  },
+  {
+   "key": "c_png",
+   "title": "C · Image code",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "c_side",
+   "title": "C · Image size (pt)",
+   "kind": "slider",
+   "min": 8,
+   "max": 96,
+   "step": 2,
+   "default": 32
+  },
+  {
+   "key": "c_color",
+   "title": "C · Colour (hex)",
+   "kind": "text",
+   "default": "00BFFF"
+  },
+  {
+   "key": "c_gradient",
+   "title": "C · Gradient",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "c_second",
+   "title": "C · Second colour",
+   "kind": "text",
+   "default": "FF56B9"
+  },
+  {
+   "key": "c_length",
+   "title": "C · Arm length",
+   "kind": "slider",
+   "min": 2,
+   "max": 24,
+   "step": 1,
+   "default": 7
+  },
+  {
+   "key": "c_gap",
+   "title": "C · Centre gap radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 16,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "key": "c_weight",
+   "title": "C · Thickness",
+   "kind": "slider",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 2
+  },
+  {
+   "key": "c_dot",
+   "title": "C · Dot diameter",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 3
+  },
+  {
+   "key": "c_outline",
+   "title": "C · Dark outline",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "c_alpha",
+   "title": "C · Opacity (%)",
+   "kind": "slider",
+   "min": 15,
+   "max": 100,
+   "step": 5,
+   "default": 95
+  },
+  {
+   "key": "c_rgb",
+   "title": "C · RGB cycle",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "c_glow",
+   "title": "C · Glow radius",
+   "kind": "slider",
+   "min": 0,
+   "max": 14,
+   "step": 1,
+   "default": 4
+  },
+  {
+   "key": "c_x",
+   "title": "C · X offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "c_y",
+   "title": "C · Y offset",
+   "kind": "slider",
+   "min": -160,
+   "max": 160,
+   "step": 1,
+   "default": 0
+  },
+  {
+   "key": "c_motion",
+   "title": "C · Animation",
+   "kind": "choice",
+   "options": [
+    "Still",
+    "Pulse",
+    "Spin",
+    "Breathe"
+   ],
+   "default": "Pulse"
+  },
+  {
+   "key": "c_period",
+   "title": "C · Cycle seconds",
+   "kind": "slider",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "default": 4
+  }
+ ],
+ "script": "(function(){'use strict';\n// Shared geometry: x and y are offsets from centre, angle is in degrees.\nconst styles=['Cross + dot','Cross','Dot','X','X + dot','T','Inverted T','Chevron','Twin chevrons','Diamond','Diamond + dot','Box','Box + dot','Corners','Corners + dot','Triangle','Star','Twin bars','Four dots','Burst'];\nfunction geometry(o) {\n  const out=[], t=o.weight,g=o.gap,l=o.length,d=o.dot,r=Math.max(3,g+l/2);\n  function bar(x,y,w,h,a=0,round=false){out.push({x,y,w,h,a,round});}\n  function dot(x=0,y=0){bar(x,y,d,d,0,true);}\n  function rays(n,angle=0,skip=-1){\n    for(let i=0;i<n;i++)if(i!==skip){\n      const a=angle+i*360/n,b=a*Math.PI/180;\n      bar(Math.cos(b)*(g+l/2),Math.sin(b)*(g+l/2),l,t,a);\n    }\n  }\n  function polygon(n,start){\n    const dist=r*Math.cos(Math.PI/n),length=2*r*Math.sin(Math.PI/n)+t/2;\n    for(let i=0;i<n;i++){\n      const a=start+180/n+i*360/n,b=a*Math.PI/180;\n      bar(Math.cos(b)*dist,Math.sin(b)*dist,length,t,a+90);\n    }\n  }\n  function chevron(y){for(const s of [-1,1])bar(s*(l+g)*.35,y,l+g+t/2,t,45*s);}\n  switch(o.shape){\n    case 'Dot':dot();break;\n    case 'X':case 'X + dot':rays(4,45);break;\n    case 'T':rays(4,0,3);break;\n    case 'Inverted T':rays(4,0,1);break;\n    case 'Chevron':chevron(0);break;\n    case 'Twin chevrons':chevron(-r*.55);chevron(r*.55);break;\n    case 'Diamond':case 'Diamond + dot':polygon(4,0);break;\n    case 'Box':case 'Box + dot':polygon(4,45);break;\n    case 'Corners':case 'Corners + dot':\n      for(const x of [-1,1])for(const y of [-1,1]){\n        bar(x*(g+l/2),y*(g+l),l+t,t);\n        bar(x*(g+l),y*(g+l/2),t,l+t);\n      }break;\n    case 'Triangle':polygon(3,-90);break;\n    case 'Star':rays(5,-90);break;\n    case 'Twin bars':rays(2);break;\n    case 'Four dots':dot(r,0);dot(-r,0);dot(0,r);dot(0,-r);break;\n    case 'Burst':rays(8);break;\n    default:rays(4);\n  }\n  if(o.shape.endsWith(' + dot'))dot();\n  return out;\n}\nconst C=cls('UIColor'), V=cls('UIView'), clear=C.clearColor();\nconst clamp=(x,a,b)=>Math.min(b,Math.max(a,x));\nconst limits={length:[7,2,24],weight:[2,1,6],gap:[4,0,16],dot:[3,1,12],side:[32,8,96],alpha:[95,15,100],glow:[0,0,14],x:[0,-160,160],y:[0,-160,160],period:[4,1,12]};\nconst motions=['Still','Pulse','Spin','Breathe'];\nfunction hex(v,f){const s=String(v||'').trim().replace(/^#/,'');return /^[a-f0-9]{6}$/i.test(s)?s:f;}\nfunction norm(v){\n  const o={};\n  for(const k of Object.keys(limits)){\n    const [f,a,b]=limits[k];o[k]=clamp(v[k]!=null&&isFinite(+v[k])?Math.round(+v[k]):f,a,b);\n  }\n  for(const k of ['outline','rgb','gradient'])o[k]=v[k]===true||+v[k]===1;\n  o.color=hex(v.color,'00BFFF');o.second=hex(v.second,'FF56B9');\n  o.shape=styles.includes(v.shape)||v.shape==='Image'?v.shape:styles[0];\n  o.motion=motions.includes(v.motion)?v.motion:'Still';\n  o.png=typeof v.png==='string'&&v.png.length<=66000?v.png.trim():'';\n  return o;\n}\nfunction decodePreset(s){\n  if(typeof s!=='string'||s.length>68000||!s.trim().startsWith('CH3:'))return null;\n  try{\n    const v=JSON.parse(s.trim().slice(4));\n    if(v&&typeof v.shape==='string'&&(styles.includes(v.shape)||v.shape==='Image'))return norm(v);\n  }catch(e){}\n  return null;\n}\nfunction encodePreset(o){const v=norm(o);if(v.shape!=='Image')delete v.png;return 'CH3:'+JSON.stringify(v);}\nfunction loadSlot(i){\n  const prefix=['','b_','c_'][i],get=k=>pref(prefix+k);\n  const shared=decodePreset(get('share'));\n  if(shared)return shared;\n  const raw={};for(const k of Object.keys(norm({})))raw[k]=get(k);\n  return norm(raw);\n}\nfunction colour(h){const n=parseInt(h,16);return C.colorWithRed_green_blue_alpha_((n>>16)/255,((n>>8)&255)/255,(n&255)/255,1);}\nlet enabled=false,win,root,marker,photo,parts=[],slot=0,slots=[],o,life=0,lastSize='',lastCheck=0,shown=false,adaptive=false,restricted=false,allowed=[],panelEnabled=false;\nlet lastImage='',frames=[],delay=0,editing=false,menu,menuRoot,bar,opts,tools,drag,dragOrigin=null,dragBase,summary,notice='',noticeUntil=0;\nfunction windowFor(scene,level){\n  const w=cls('UIWindow').alloc().initWithWindowScene_(scene);\n  w.setHidden_(true);w.setUserInteractionEnabled_(false);w.setBackgroundColor_(clear);\n  w.setWindowLevel_(level);whenGone(w,'setHidden:',1);return w;\n}\nfunction attach(w){\n  const vc=cls('UIViewController').new();w.setRootViewController_(vc);\n  const r=vc.view();r.setBackgroundColor_(clear);r.setFrame_(w.bounds());return r;\n}\nfunction view(parent,kind='UIView'){\n  const v=cls(kind).new();v.setUserInteractionEnabled_(false);v.setBackgroundColor_(clear);parent.addSubview_(v);return v;\n}\nfunction pngImage(data){\n  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';\n  function byte(i){const j=Math.floor(i*8/6);return ((alphabet.indexOf(data[j])<<6|alphabet.indexOf(data[j+1]))>>(4-i%3*2))&255;}\n  function u32(i){return ((byte(i)*256+byte(i+1))*256+byte(i+2))*256+byte(i+3);}\n  if(data.length<60||data.length>65536||data.length%4||!/^iVBORw0KGgoAAAANSUhEUg[A-Za-z0-9+/]*={0,2}$/.test(data)||!u32(16)||u32(16)>256||!u32(20)||u32(20)>256)return null;\n  const bytes=cls('NSData').alloc().initWithBase64EncodedString_options_(data,0);\n  return bytes&&cls('UIImage').imageWithData_(bytes);\n}\nfunction updateImage(){\n  const data=o.shape==='Image'?o.png.replace(/\\s+/g,'').replace(/^data:image\\/png;base64,/i,''):'';\n  if(lastImage!==data){\n    lastImage=data;frames=[];photo.stopAnimating();photo.setAnimationImages_(null);photo.setImage_(null);\n    if(data&&data.length<=65536)try{\n      const a=data.startsWith('GIF3:')?data.split(':'):['PNG','0',data];\n      delay=clamp(Number(a[1])||100,60,1000);\n      if(a.length>=3&&a.length<=27){\n        const list=a.slice(2).map(pngImage);\n        if(list.every(Boolean))frames=list;\n      }\n    }catch(e){log('Image could not be decoded');}\n    if(frames.length)photo.setImage_(frames[0]);\n    if(frames.length>1){photo.setAnimationImages_(frames);photo.setAnimationDuration_(frames.length*delay/1000);photo.setAnimationRepeatCount_(0);}\n  }\n  photo.setHidden_(!frames.length);\n  photo.setFrame_([48-o.side/2,48-o.side/2,o.side,o.side]);\n  if(frames.length>1&&shown)photo.startAnimating();\n}\nfunction opacity(){\n  let factor=1;\n  if(adaptive)try{\n    const b=cls('UIScreen').mainScreen().brightness();\n    if(b!=null&&isFinite(b))factor=0.5+0.5*clamp(b,0,1);\n  }catch(e){}\n  marker.setAlpha_(o.alpha/100*factor);\n}\nfunction position(){\n  const b=win.bounds();\n  if(!b||Math.min(b[2],b[3])<96)return;\n  marker.setCenter_([clamp(b[2]/2+o.x,48,b[2]-48),clamp(b[3]/2+o.y,48,b[3]-48)]);\n  if(menu&&menuRoot)layoutMenu(b);\n}\nfunction paint(){\n  const hue=Date.now()%(1000*o.period)/(1000*o.period);\n  const a=o.rgb?C.colorWithHue_saturation_brightness_alpha_(hue,.88,1,1):colour(o.color);\n  const b=o.rgb?C.colorWithHue_saturation_brightness_alpha_((hue+.28)%1,.88,1,1):colour(o.second);\n  if(o.glow||o.rgb&&frames.length)marker.layer().setShadowColor_(a.CGColor());\n  for(const item of parts){\n    if(item.gradient)item.gradient.setColors_([a.CGColor(),b.CGColor()]);\n    else if(item.front)item.front.setBackgroundColor_(a);\n  }\n}\nfunction shapePart(b,pad){\n  const v=view(marker), w=b.w+2*pad,h=b.h+2*pad, angle=b.a*Math.PI/180;\n  v.setFrame_([48+b.x-w/2,48+b.y-h/2,w,h]);\n  if(angle)v.setTransform_([Math.cos(angle),Math.sin(angle),-Math.sin(angle),Math.cos(angle),0,0]);\n  if(b.round)v.layer().setCornerRadius_(w/2);\n  if(pad)v.setBackgroundColor_(C.colorWithWhite_alpha_(0,.85));\n  const item={view:v,front:pad?null:v};parts.push(item);\n  if(!pad&&o.gradient){\n    const G=cls('CAGradientLayer'),grad=G&&G.layer();\n    if(grad){\n      grad.setFrame_([0,0,w,h]);grad.setStartPoint_([0,0]);grad.setEndPoint_([1,1]);\n      if(b.round)grad.setCornerRadius_(w/2);\n      v.layer().addSublayer_(grad);item.gradient=grad;\n    }\n  }\n}\nfunction render(){\n  if(!marker)return;\n  o=slots[slot];\n  for(const item of parts)item.view.removeFromSuperview();\n  parts=[];updateImage();\n  if(!frames.length){\n    const boxes=geometry(o.shape==='Image'?{...o,shape:styles[0]}:o);\n    if(o.outline)for(const b of boxes)shapePart(b,1);\n    for(const b of boxes)shapePart(b,0);\n  }\n  const l=marker.layer(),radius=o.glow||(o.rgb&&frames.length?5:0);\n  l.setShadowOffset_([0,0]);l.setShadowRadius_(radius);l.setShadowOpacity_(radius ? .9 : 0);\n  l.removeAnimationForKey_('motion');\n  if(o.motion!=='Still'){\n    const spin=o.motion==='Spin',fade=o.motion==='Breathe';\n    const a=cls('CABasicAnimation').animationWithKeyPath_(spin?'transform.rotation.z':fade?'opacity':'transform.scale');\n    if(a){\n      a.setFromValue_(spin?0:1);a.setToValue_(spin?Math.PI*2:fade ? .36 : 1.2);\n      a.setDuration_(spin?o.period:o.period/2);a.setAutoreverses_(!spin);a.setRepeatCount_(1e9);\n      l.addAnimation_forKey_(a,'motion');\n    }\n  }\n  opacity();position();paint();syncMenu();\n}\n// Only this small, separate window receives touches. The marker window never does.\nfunction layoutMenu(b){\n  const safe=win.safeAreaInsets()||[0,0,0,0];\n  const width=editing?Math.min(298,b[2]-safe[1]-safe[3]-16):164;\n  const height=editing?174:38;\n  const x=8+safe[1],y=Math.max(safe[0]+4,b[3]-height-safe[2]-8);\n  const key=[x,y,width,height].join(',');\n  if(key===lastSize)return;\n  lastSize=key;\n  menu.setFrame_([x,y,width,height]);menuRoot.setFrame_([0,0,width,height]);\n  bar.setFrame_([2,2,width-4,34]);\n  opts.setFrame_([4,38,width-8,34]);tools.setFrame_([4,74,width-8,34]);\n  drag.setFrame_([6,111,width-12,58]);\n  summary.setFrame_([500,500,width-12,58]);\n}\nfunction segment(items){\n  const s=cls('UISegmentedControl').alloc().initWithItems_(items);\n  s.setSelectedSegmentIndex_(-1);\n  menuRoot.addSubview_(s);return s;\n}\nfunction syncMenu(){\n  if(!menuRoot)return;\n  bar.setSelectedSegmentIndex_(slot);\n  bar.setTitle_forSegmentAtIndex_(editing?'Lock':'Edit',3);\n  for(const v of [opts,tools,drag])v.setHidden_(!editing);\n  const info=Date.now()<noticeUntil?notice:o.shape+'   ·   '+o.x+', '+o.y+'\\nDrag here to move';\n  summary.setText_(info);\n}\nfunction closeEditor(){\n  editing=false;dragOrigin=null;noticeUntil=0;\n  if(menuRoot){drag.setContentOffset_([500,500]);syncMenu();position();}\n}\nfunction showMenu(){\n  if(!panelEnabled||!shown){if(menu)menu.setHidden_(true);return;}\n  if(!menu)menu=windowFor(win.windowScene(),2002);\n  if(!menu)return;\n  if(!menuRoot){\n    menu.setFrame_([8,80,164,38]);\n    menuRoot=attach(menu);\n    menuRoot.setBackgroundColor_(C.colorWithWhite_alpha_(.09,.96));\n    menuRoot.layer().setCornerRadius_(12);menuRoot.setClipsToBounds_(true);\n    menuRoot.setOverrideUserInterfaceStyle_(2);\n    bar=segment(['A','B','C','Edit']);\n    opts=segment(['‹ Style','Style ›','RGB','Motion']);\n    tools=segment(['−','+','Centre','Copy']);\n    drag=cls('UIScrollView').new();\n    drag.setShowsVerticalScrollIndicator_(false);drag.setShowsHorizontalScrollIndicator_(false);\n    drag.setContentInsetAdjustmentBehavior_(2);\n    drag.setBounces_(false);drag.setContentSize_([1400,1400]);drag.setContentOffset_([500,500]);\n    drag.setBackgroundColor_(C.colorWithWhite_alpha_(.2,1));drag.layer().setCornerRadius_(8);\n    menuRoot.addSubview_(drag);\n    summary=view(drag,'UILabel');\n    summary.setTextColor_(C.whiteColor());summary.setFont_(cls('UIFont').boldSystemFontOfSize_(13));\n    summary.setTextAlignment_(1);summary.setNumberOfLines_(2);\n    lastSize='';syncMenu();position();\n    summary.setFrame_([500,500,drag.bounds()[2],58]);\n  }\n  menu.setUserInteractionEnabled_(true);\n  menu.setHidden_(false);\n}\nfunction tell(message){notice=message;noticeUntil=Date.now()+1600;syncMenu();}\nfunction stepMenu(){\n  const n=bar.selectedSegmentIndex();\n  if(n===3){\n    if(editing)closeEditor();\n    else{editing=true;syncMenu();position();summary.setFrame_([500,500,drag.bounds()[2],58]);}\n  }else if(n>=0&&n<3&&n!==slot){slot=n;dragOrigin=null;render();}\n  if(!editing)return;\n  let changed=false;\n  const a=opts.selectedSegmentIndex(),b=tools.selectedSegmentIndex();\n  if(a>=0){\n    opts.setSelectedSegmentIndex_(-1);\n    if(a<2){\n      const list=o.png?styles.concat('Image'):styles;\n      o.shape=list[(list.indexOf(o.shape)+(a?1:-1)+list.length)%list.length];\n    }else if(a===2)o.rgb=!o.rgb;\n    else o.motion=motions[(motions.indexOf(o.motion)+1)%motions.length];\n    changed=true;\n  }\n  if(b>=0){\n    tools.setSelectedSegmentIndex_(-1);\n    if(b===3){\n      try {\n        const P=cls('UIPasteboard'),pb=P&&P.generalPasteboard();\n        if(!pb)throw Error();\n        pb.setString_(encodePreset(o));tell('Preset copied');\n      }catch(e){tell('Copy unavailable');}\n    }else{\n      if(b===2)o.x=o.y=0;\n      else for(const k of o.shape==='Image'?['side']:['length','dot','gap']){\n        const [,lo,hi]=limits[k];o[k]=clamp(o[k]+(b?1:-1)*(k==='side'?2:1),lo,hi);\n      }\n      changed=true;\n    }\n  }\n  if(changed){render();if(a===3)tell(o.motion);}\n  const pos=drag.contentOffset();\n  if(drag.isTracking()||drag.isDragging()){\n    if(!dragOrigin){dragOrigin=[500,500];dragBase=[o.x,o.y];}\n    o.x=clamp(Math.round(dragBase[0]+dragOrigin[0]-pos[0]),-160,160);\n    o.y=clamp(Math.round(dragBase[1]+dragOrigin[1]-pos[1]),-160,160);\n    summary.setFrame_([pos[0],pos[1],drag.bounds()[2],58]);\n    position();syncMenu();\n  }else if(dragOrigin||pos[0]!==500||pos[1]!==500){\n    dragOrigin=null;drag.setContentOffset_([500,500]);summary.setFrame_([500,500,drag.bounds()[2],58]);\n  }\n  if(noticeUntil&&Date.now()>=noticeUntil){noticeUntil=0;syncMenu();}\n}\nfunction permitted(){\n  if(!restricted)return true;\n  try{\n    const app=cls('UIApplication').sharedApplication();\n    if(!app.respondsToSelector_('_accessibilityFrontMostApplication'))return false;\n    const front=app.call('_accessibilityFrontMostApplication');\n    if(!front||!front.respondsToSelector_('bundleIdentifier'))return false;\n    const id=String(front.bundleIdentifier()||'').toLowerCase();\n    return !!id&&allowed.includes(id);\n  }catch(e){return false;}\n}\nfunction visibility(next=permitted()){\n  if(!next&&editing)closeEditor();\n  shown=next;win.setHidden_(!shown);\n  if(frames.length>1){if(shown)photo.startAnimating();else photo.stopAnimating();}\n  showMenu();\n}\nfunction loop(epoch){\n  if(!enabled||life!==epoch||!marker)return;\n  const now=Date.now();\n  if(now>=lastCheck){\n    lastCheck=now+600;\n    if(restricted){const visible=permitted();if(visible!==shown)visibility(visible);}\n    if(shown){position();if(adaptive)opacity();}\n  }\n  if(shown&&o.rgb)paint();\n  if(shown&&panelEnabled&&menuRoot)stepMenu();\n  after(!shown ? .6 : panelEnabled ? (editing ? .05 : .14) : o.rgb ? .12 : .7,()=>loop(epoch));\n}\nfunction preferences(){\n  if(!enabled||!marker)return;\n  slot=Math.max(0,['A','B','C'].indexOf(pref('slot')));\n  slots=[0,1,2].map(loadSlot);\n  adaptive=!!Number(pref('adaptive'));restricted=!!Number(pref('games'));\n  allowed=String(pref('gameIDs')||'').toLowerCase().split(/[\\s,]+/).filter(Boolean);\n  panelEnabled=!!Number(pref('menu'));\n  closeEditor();render();visibility();\n}\nfunction mount(epoch){\n  if(!enabled||epoch!==life||marker)return;\n  if(!win){\n    const app=cls('UIApplication').sharedApplication(),k=app.keyWindow();\n    const scene=(k&&k.windowScene())||app.connectedScenes().allObjects().find(\n      s=>s.isKindOfClass_(cls('UIWindowScene'))&&s.activationState()===0);\n    if(!scene){after(1,()=>mount(epoch));return;}\n    win=windowFor(scene,2001);if(!win)return;\n  }\n  root=attach(win);root.setUserInteractionEnabled_(false);\n  marker=view(root);marker.setFrame_([0,0,96,96]);marker.setAutoresizingMask_(45);\n  photo=view(marker,'UIImageView');photo.setContentMode_(1);\n  preferences();loop(epoch);\n}\nfunction toggle(on){\n  if(enabled===!!on)return;\n  enabled=!!on;life++;\n  if(enabled){mount(life);return;}\n  if(menu){menu.setHidden_(true);menu.setUserInteractionEnabled_(false);menu.setRootViewController_(null);}\n  if(photo){photo.stopAnimating();photo.setAnimationImages_(null);photo.setImage_(null);}\n  if(marker){marker.layer().removeAnimationForKey_('motion');marker.removeFromSuperview();}\n  if(win){win.setHidden_(true);win.setRootViewController_(null);}\n  marker=root=photo=menuRoot=bar=opts=tools=drag=summary=dragOrigin=null;\n  parts=[];slots=[];frames=[];lastImage='';editing=shown=false;\n}\nonSwitch(toggle);onPrefs(preferences);toggle(true);\n})();\n"
+}

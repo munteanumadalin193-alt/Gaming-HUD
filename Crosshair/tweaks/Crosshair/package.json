@@ -1,10 +1,10 @@
 {
  "id": "io.github.munteanumadalin193-alt.bluecrosshair",
  "name": "Crosshair Tweak",
- "version": "2.0.0",
+ "version": "3.0.0",
  "author": "munteanumadalin193-alt",
  "section": "Utilities",
- "description": "Three saved crosshairs with custom PNGs, RGB cycling, glow, X/Y offsets and motion. Use Import.html for background removal.",
+ "description": "20 designs, gradients, floating preset controls, adaptive opacity, game filter, animated pictures and share codes.",
  "prefs": [
   {
    "key": "slot",
@@ -18,12 +18,42 @@
    "default": "A"
   },
   {
+   "key": "menu",
+   "title": "Floating editor",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "adaptive",
+   "title": "Adaptive opacity",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "games",
+   "title": "Selected games only",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "gameIDs",
+   "title": "Game bundle IDs, comma separated",
+   "kind": "text",
+   "default": "com.roblox.robloxmobile"
+  },
+  {
    "kind": "note",
-   "title": "Choose a preset and edit its matching section. A keeps your previous settings. Use Import.html to remove a background before pasting. RGB colours the glow on images."
+   "title": "Use the floating editor to adjust and copy a preset. Paste a shared code into a slot to override its settings. Clear it to restore them."
   },
   {
    "kind": "note",
    "title": "PRESET A"
+  },
+  {
+   "key": "share",
+   "title": "A · Shared preset code",
+   "kind": "text",
+   "default": ""
   },
   {
    "key": "shape",
@@ -33,6 +63,23 @@
     "Cross + dot",
     "Cross",
     "Dot",
+    "X",
+    "X + dot",
+    "T",
+    "Inverted T",
+    "Chevron",
+    "Twin chevrons",
+    "Diamond",
+    "Diamond + dot",
+    "Box",
+    "Box + dot",
+    "Corners",
+    "Corners + dot",
+    "Triangle",
+    "Star",
+    "Twin bars",
+    "Four dots",
+    "Burst",
     "Image"
    ],
    "default": "Cross + dot"
@@ -57,6 +104,18 @@
    "title": "A · Colour (hex)",
    "kind": "text",
    "default": "00BFFF"
+  },
+  {
+   "key": "gradient",
+   "title": "A · Gradient",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "second",
+   "title": "A · Second colour",
+   "kind": "text",
+   "default": "FF56B9"
   },
   {
    "key": "length",
@@ -168,6 +227,12 @@
    "title": "PRESET B"
   },
   {
+   "key": "b_share",
+   "title": "B · Shared preset code",
+   "kind": "text",
+   "default": ""
+  },
+  {
    "key": "b_shape",
    "title": "B · Style",
    "kind": "choice",
@@ -175,6 +240,23 @@
     "Cross + dot",
     "Cross",
     "Dot",
+    "X",
+    "X + dot",
+    "T",
+    "Inverted T",
+    "Chevron",
+    "Twin chevrons",
+    "Diamond",
+    "Diamond + dot",
+    "Box",
+    "Box + dot",
+    "Corners",
+    "Corners + dot",
+    "Triangle",
+    "Star",
+    "Twin bars",
+    "Four dots",
+    "Burst",
     "Image"
    ],
    "default": "Dot"
@@ -199,6 +281,18 @@
    "title": "B · Colour (hex)",
    "kind": "text",
    "default": "56FFC7"
+  },
+  {
+   "key": "b_gradient",
+   "title": "B · Gradient",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "b_second",
+   "title": "B · Second colour",
+   "kind": "text",
+   "default": "FF56B9"
   },
   {
    "key": "b_length",
@@ -310,6 +404,12 @@
    "title": "PRESET C"
   },
   {
+   "key": "c_share",
+   "title": "C · Shared preset code",
+   "kind": "text",
+   "default": ""
+  },
+  {
    "key": "c_shape",
    "title": "C · Style",
    "kind": "choice",
@@ -317,6 +417,23 @@
     "Cross + dot",
     "Cross",
     "Dot",
+    "X",
+    "X + dot",
+    "T",
+    "Inverted T",
+    "Chevron",
+    "Twin chevrons",
+    "Diamond",
+    "Diamond + dot",
+    "Box",
+    "Box + dot",
+    "Corners",
+    "Corners + dot",
+    "Triangle",
+    "Star",
+    "Twin bars",
+    "Four dots",
+    "Burst",
     "Image"
    ],
    "default": "Cross"
@@ -341,6 +458,18 @@
    "title": "C · Colour (hex)",
    "kind": "text",
    "default": "00BFFF"
+  },
+  {
+   "key": "c_gradient",
+   "title": "C · Gradient",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "c_second",
+   "title": "C · Second colour",
+   "kind": "text",
+   "default": "FF56B9"
   },
   {
    "key": "c_length",

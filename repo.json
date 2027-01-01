@@ -1,16 +1,16 @@
 {
  "name": "Crosshair Tweak",
- "description": "Three saved crosshairs with custom PNGs, RGB cycling, glow, X/Y offsets and motion. Use Import.html for background removal.",
+ "description": "20 designs, gradients, floating preset controls, adaptive opacity, game filter, animated pictures and share codes.",
  "packages": [
   {
    "id": "io.github.munteanumadalin193-alt.bluecrosshair",
    "name": "Crosshair Tweak",
-   "version": "2.0.0",
+   "version": "3.0.0",
    "author": "munteanumadalin193-alt",
-   "description": "Three saved crosshairs with custom PNGs, RGB cycling, glow, X/Y offsets and motion. Use Import.html for background removal.",
+   "description": "20 designs, gradients, floating preset controls, adaptive opacity, game filter, animated pictures and share codes.",
    "section": "Utilities",
-   "file": "packages/io.github.munteanumadalin193-alt.bluecrosshair-2.0.0.json",
-   "sha256": "7c9dcb711049884df3578b7372da1d240d2645bc57ff397e3948e9e6d4fd03f5",
+   "file": "packages/io.github.munteanumadalin193-alt.bluecrosshair-3.0.0.json",
+   "sha256": "5a0c0414e6c1500f32c6d681ce9aede2e506cab38ae376f0177aa5fbb2a2296b",
    "icon": "icons/io.github.munteanumadalin193-alt.bluecrosshair.png"
   }
  ],

@@ -1,34 +1,41 @@
-# Crosshair Tweak
+# Crosshair Tweak 3.0
 
-![Blue crosshair icon](icon.png)
+![Crosshair Tweak](icon.png)
 
-Refresh your source in JinSB and update to **2.0.0**. For a new installation, add this URL in Sources.
+Refresh the existing JinSB source. For a new install, use **Sources → +** and paste this URL.
 
 ```text
 https://raw.githubusercontent.com/munteanumadalin193-alt/Gaming-HUD/main/repo.json
 ```
 
-### Presets
+### Quick start
 
-Choose **Active preset** and edit the settings with the matching letter. Changes are saved in JinSB. A uses the original preference keys, including your image code. B starts as a mint dot. C starts as a pulsing RGB cross. All three are customisable.
+Choose A, B or C. Existing v2 settings and image fields use the same keys. Select one of 20 designs or Image. Turn on Gradient and choose two colours. RGB cycles both endpoints. With a picture, RGB affects the glow and preserves the picture's own colours. Adaptive opacity varies from half to all of your chosen opacity with screen brightness.
 
-- **Style** selects a cross, dot, both or an image. The overlay stays visible across apps while enabled and passes touches through. Use only where allowed.
-- **X / Y** move the marker in screen points. Positive values move right and down. Set both to zero to centre it.
-- **RGB cycle** changes the colour of the marker or the glow around an image. The picture keeps its colours. Use Glow radius for a steady halo with RGB off, or set it to zero with RGB off for no glow.
-- **Animation** offers Still, Pulse, Spin and Breathe. Cycle seconds sets the speed of motion and RGB. For a static crosshair, select Still and turn off RGB.
+### Floating editor
 
-### Image import and background removal
+Enable **Floating editor** to show a small A/B/C bar. Only the bar and its expanded panel accept touches. Turn the switch off to remove the bar.
 
-Download [Import.html](./Import.html) and open it in a JavaScript-capable browser. The GitHub source viewer and some iPhone file previews only show a static page. The importer runs locally.
+- Tap A, B or C to switch immediately. Tap Edit to preview changes. Try the style arrows, size, motion, RGB and Centre controls.
+- Drag on the bottom pad to move the marker. Tap Lock to collapse the panel and prevent further dragging. Offsets are limited to 160 points in each direction and clamped to the visible screen.
+- Floating edits last for the session. Before changing settings or disabling the tweak, tap Copy and paste the CH3 code into the desired slot’s **Shared preset code** field to save it. An imported code overrides that slot's other fields. Clear the code to restore the original settings.
+- Copy writes to the clipboard only on request. A picture preset includes the image data, so share only images you intend to send.
 
-1. Choose your picture. For a transparent PNG, keep the original.
-2. For a solid background, choose **Remove white**, **Remove black** or **Remove corner colour**. Adjust tolerance. Only connected edge colours are removed. Complex backgrounds may need a transparent PNG.
-3. Check the preview, then copy the code. In your active preset, paste into Image code and select Image. Change Image size and Opacity to taste.
+### Selected games only
 
-This does not change previously saved pictures automatically. Reimport the original to update them. Keep codes private. The code contains a 96 × 96 copy of the picture. As a fallback for an already transparent image, use Apple Shortcuts to select a square photo, resize to 96 pixels wide, convert to PNG, Base64 encode and copy to clipboard.
+This optional mode starts with Roblox selected. Add other iOS bundle IDs separated by commas. The filter checks locally and hides both windows when it cannot identify the foreground app. If the marker stays hidden in the game, turn off Selected games only. Availability depends on the iOS build. There is no automatic targeting or game input. Use overlays only where permitted.
 
-### Build
+### Crosshair Studio
 
-From the JinSB project root with the Crosshair folder present, run `python3 tools/make_source.py Crosshair -o public`. Publish the contents of public with Import.html. The source and package share the same icon.
+Download [Import.html](./Import.html) and open it in a JavaScript-capable browser. File previews may only show a static page. No network connection is required. Preview size and drag scale are illustrative.
 
-Tested with a simulated bridge and canvas. Device testing is still needed.
+1. Pick a design, set colours and motion, then unlock the position to drag the preview.
+2. For images, pick a PNG, JPEG or short GIF. Keep transparency or remove a solid edge colour with the tolerance slider.
+3. Copy preset saves a CH3 code for the Shared preset code field. To keep a slot's own settings, use Copy image code instead, paste into Image code and choose Image. To edit a shared design, paste a CH3 code into Studio and tap Load code.
+4. Use files under 12 MB. GIFs support up to 24 frames, a canvas of up to 1,048,576 pixels and averaged frame timing. Studio downscales frames to fit a 65,536-character image code. Use short, simple loops for best quality.
+
+### Build and testing
+
+With the Crosshair folder in the JinSB project root, run `python3 tools/make_source.py Crosshair -o public`. Publish the generated files alongside Import.html. The package ID remains unchanged.
+
+Simulated bridge and canvas tests cover geometry, controls, game filtering, cleanup, GIF conversion and preset round trips. On-device testing is still needed for window placement, the app filter, clipboard access and performance.
