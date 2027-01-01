@@ -1,16 +1,26 @@
 {
- "name": "Gaming HUD",
- "description": "A compact blue SpringBoard display meter, battery and clock.",
- "packages": [
-  {
-   "id": "io.github.munteanumadalin193-alt.gaminghud",
-   "name": "Gaming HUD",
-   "version": "1.0.0",
-   "author": "Gaming HUD Project",
-   "description": "Touch-through pill with SpringBoard display-link FPS, charging status and local time. UI FPS measures display callbacks, not game frames. Visible while enabled.",
-   "section": "Utilities",
-   "file": "packages/io.github.munteanumadalin193-alt.gaminghud-1.0.0.json",
-   "sha256": "e833425dde350ed4f6c4e6651b6c0c3a451eb430d1815bc103e72c1f41f8cd23"
-  }
- ]
+  "name": "Gaming Tweaks",
+  "description": "Blue Crosshair with custom images and Gaming HUD for JinSB.",
+  "packages": [
+    {
+      "id": "io.github.munteanumadalin193-alt.gaminghud",
+      "name": "Gaming HUD",
+      "version": "1.0.0",
+      "author": "Gaming HUD Project",
+      "description": "Touch-through pill with SpringBoard display-link FPS, charging status and local time. UI FPS measures display callbacks, not game frames. Visible while enabled.",
+      "section": "Utilities",
+      "file": "packages/io.github.munteanumadalin193-alt.gaminghud-1.0.0.json",
+      "sha256": "e833425dde350ed4f6c4e6651b6c0c3a451eb430d1815bc103e72c1f41f8cd23"
+    },
+    {
+      "id": "io.github.munteanumadalin193-alt.bluecrosshair",
+      "name": "Blue Crosshair",
+      "version": "1.1.0",
+      "author": "Gaming HUD Project",
+      "description": "Fixed touch-through marker. Choose Image and paste a PNG code from the included importer. Visible across apps until switched off.",
+      "section": "Utilities",
+      "file": "packages/io.github.munteanumadalin193-alt.bluecrosshair-1.1.0.json",
+      "sha256": "ba70f33e275c8eb7a4ed8db6dabfbc8d55d8bbd5a45ee4c23264e98fbc73cd3c"
+    }
+  ]
 }
