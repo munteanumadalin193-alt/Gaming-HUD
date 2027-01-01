@@ -1,0 +1,98 @@
+{
+  "id": "io.github.munteanumadalin193-alt.bluecrosshair",
+  "name": "Blue Crosshair",
+  "version": "1.1.0",
+  "author": "Gaming HUD Project",
+  "section": "Utilities",
+  "description": "Fixed touch-through marker. Choose Image and paste a PNG code from the included importer. Visible across apps until switched off.",
+  "prefs": [
+    {
+      "key": "shape",
+      "title": "Style",
+      "kind": "choice",
+      "options": [
+        "Cross + dot",
+        "Cross",
+        "Dot",
+        "Image"
+      ],
+      "default": "Cross + dot"
+    },
+    {
+      "key": "png",
+      "title": "Image code",
+      "kind": "text",
+      "default": ""
+    },
+    {
+      "key": "side",
+      "title": "Image size (pt)",
+      "kind": "slider",
+      "min": 8,
+      "max": 96,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "kind": "note",
+      "title": "Use Import.html to copy a small transparent PNG code. Invalid images fall back to the cross and dot."
+    },
+    {
+      "key": "color",
+      "title": "Colour (hex)",
+      "kind": "text",
+      "default": "00BFFF"
+    },
+    {
+      "key": "length",
+      "title": "Arm length",
+      "kind": "slider",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "key": "gap",
+      "title": "Centre gap radius",
+      "kind": "slider",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "key": "weight",
+      "title": "Thickness",
+      "kind": "slider",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "key": "dot",
+      "title": "Dot diameter",
+      "kind": "slider",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "key": "outline",
+      "title": "Dark outline",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "alpha",
+      "title": "Opacity (%)",
+      "kind": "slider",
+      "min": 15,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    }
+  ]
+}
