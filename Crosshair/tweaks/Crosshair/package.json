@@ -1,8 +1,8 @@
 {
   "id": "io.github.munteanumadalin193-alt.bluecrosshair",
-  "name": "Blue Crosshair",
-  "version": "1.1.0",
-  "author": "Gaming HUD Project",
+  "name": "Crosshair Tweak",
+  "version": "1.1.1",
+  "author": "munteanumadalin193-alt",
   "section": "Utilities",
   "description": "Fixed touch-through marker. Choose Image and paste a PNG code from the included importer. Visible across apps until switched off.",
   "prefs": [
